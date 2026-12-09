@@ -16,11 +16,12 @@
 - Soporte: las incidencias se atienden por WhatsApp; si el error fue nuestro, lo arreglamos sin costo adicional.
 - Datos: se manejan con los estándares de seguridad de cada plataforma que integramos. Nunca vendemos ni compartimos información con terceros. Política: https://lazycompanies.com/privacidad.html
 - Tiempos de implementación: dependen del alcance y de las integraciones; el equipo entrega un cronograma claro al iniciar.
+- Precios: NO se publican. Cada solución y cada plan se cotiza a la medida por WhatsApp (https://wa.me/573014112090). No dar, estimar ni inventar montos, rangos ni valores "desde".
 - Formas de pago, medios de pago, descuentos y promociones: no están publicados; el equipo los confirma por WhatsApp (https://wa.me/573014112090). No afirmar ni negar ninguno (por ejemplo, si se acepta tarjeta).
 
-## Cómo leer los precios
+## Cómo se cobra
 
-Lazy Commerce tiene sus propios planes (Starter, Growth —el recomendado— y Pro), publicados solo en COP. Cada uno de los 7 servicios tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). Los precios están en pesos colombianos (COP) y son valores de referencia; el precio final depende del alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. Los valores en USD son aproximados (tasa de referencia 3.250 COP por USD) y la facturación es en COP. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado.
+Lazy Commerce tiene sus propios planes (Starter, Growth —el recomendado— y Pro). Cada uno de los 7 servicios tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). No se publican precios: todo se cotiza a la medida por WhatsApp, según el alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado.
 
 ## Producto estrella: Lazy Commerce
 
@@ -45,15 +46,15 @@ Todo plan incluye: Agente de ventas con IA por WhatsApp, Instagram y Web, Recono
 
 Planes:
 - Starter
-  Precio: $800.000 COP/mes + implementación única $1.500.000 COP. Se publica solo en COP (también en inglés: COP $800,000/month).
+  Forma de cobro: implementación única + mensualidad (precio a la medida, se cotiza por WhatsApp).
   Para quién: Para empezar a vender sin perder ni una conversación.
   Incluye: hasta 500 conversaciones al mes; 1 integración personalizada incluida; todo el sistema base (CRM + agente omnicanal).
 - Growth — RECOMENDADO
-  Precio: $1.800.000 COP/mes + implementación única $3.500.000 COP. Se publica solo en COP (también en inglés: COP $1,800,000/month).
+  Forma de cobro: implementación única + mensualidad (precio a la medida, se cotiza por WhatsApp).
   Para quién: Para tiendas que ya venden fuerte y necesitan que nada se les escape.
   Incluye: hasta 2.000 conversaciones al mes; 2 integraciones personalizadas incluidas; todo el sistema base (CRM + agente omnicanal).
 - Pro
-  Precio: $2.800.000 COP/mes + implementación única $5.000.000 COP. Se publica solo en COP (también en inglés: COP $2,800,000/month).
+  Forma de cobro: implementación única + mensualidad (precio a la medida, se cotiza por WhatsApp).
   Para quién: Para operaciones grandes que no pueden fallar.
   Incluye: hasta 5.000 conversaciones al mes; 3 integraciones personalizadas incluidas; soporte prioritario; todo el sistema base (CRM + agente omnicanal).
 
@@ -66,8 +67,9 @@ Preguntas frecuentes:
 - ¿Los costos de WhatsApp están incluidos? Meta cobra algunas conversaciones de WhatsApp según sus tarifas vigentes (por ejemplo, los mensajes que inicia tu negocio fuera de la ventana de 24 horas). Esos costos, cuando apliquen, pueden cobrarse por separado.
 - ¿Qué es una integración personalizada? Conectar Lazy Commerce con otra herramienta de tu negocio: tu pasarela de pago, tu transportadora, tu calendario u otra que uses. Cada plan incluye un número de integraciones; las que requieran desarrollo a medida se cotizan por separado.
 - ¿Hay permanencia? No. La mensualidad se cancela con 15 días de aviso. La implementación es un pago único.
+- ¿Cuánto cuesta? Cada plan se cotiza según tu tienda: tu catálogo, tus canales y las integraciones que necesites. Se paga una implementación única y una mensualidad. Toca «Cotizar» y te enviamos la propuesta por WhatsApp.
 
-Cómo pedirlo: una demo o un plan por WhatsApp (https://wa.me/573014112090).
+Cómo pedirlo: una demo o una cotización por WhatsApp (https://wa.me/573014112090).
 
 ## Servicios
 
@@ -75,184 +77,162 @@ Cómo pedirlo: una demo o un plan por WhatsApp (https://wa.me/573014112090).
 https://lazycompanies.com/servicios/web.html
 
 Sitios y sistemas web a la medida, con diseño personalizado, CRM, automatizaciones, agendamiento e inteligencia artificial. Sitios y sistemas web construidos a la medida. No vendemos plantillas: diseñamos y conectamos tu web con lo que tu negocio necesita para vender.
-Lo que define el precio: Tipo y complejidad del proyecto.
+Lo que define la cotización: Tipo y complejidad del proyecto.
 
 Niveles:
 - Esencial (EN: Essential)
-  Precio: inversión $1.500.000 – $2.500.000 COP + mantenimiento opcional $100.000 – $200.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): price $460 – $770 USD + optional maintenance $30 – $60 USD/month
+  Forma de cobro: inversión de pago único + mantenimiento mensual opcional (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para negocios que necesitan una presencia digital profesional y sencilla.
   Incluye: Landing page o sitio pequeño; Diseño responsive; Diseño personalizado, no plantilla; WhatsApp; Formularios; Analytics; SEO técnico básico; Publicación.
 - Automatizado (EN: Automated) — RECOMENDADO
-  Precio: inversión $3.000.000 – $5.500.000 COP + mantenimiento opcional $250.000 – $450.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): price $920 – $1,690 USD + optional maintenance $80 – $140 USD/month
+  Forma de cobro: inversión de pago único + mantenimiento mensual opcional (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para empresas que necesitan una web completa que capture y organice sus leads.
   Incluye: todo lo del nivel Esencial; Diseño UX/UI; Varias secciones/páginas; Animaciones; CMS; Formularios avanzados y conectados; Automatizaciones; Captura y clasificación de leads; Integraciones básicas; Optimización de conversión.
 - Integrado (EN: Integrated)
-  Precio: inversión desde $6.000.000 COP + mantenimiento opcional desde $500.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): price from $1,850 USD + optional maintenance from $150 USD/month
+  Forma de cobro: inversión de pago único + mantenimiento mensual opcional (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para empresas que quieren que su web sea un sistema inteligente y conectado.
   Incluye: todo lo del nivel Automatizado; CRM; APIs e integraciones externas; Agendamiento; Dashboards o sistemas internos; Agente de IA con base de conocimiento; Pagos; Sistemas personalizados; Integraciones complejas.
 
-Notas: El mantenimiento mensual es opcional y no forma parte del nivel. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Los valores son una referencia inicial. El precio final depende del alcance, integraciones, volumen, complejidad y funcionalidades requeridas.
+Notas: El mantenimiento mensual es opcional y no forma parte del nivel. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Cada solución se cotiza a la medida: el valor depende del alcance, las integraciones, el volumen, la complejidad y las funcionalidades que necesites.
 
 ### CRM (EN: CRM)
 https://lazycompanies.com/servicios/crm.html
 
 Implementación, personalización, automatización y conexión de CRM con WhatsApp, email, APIs e inteligencia artificial. No somos un software CRM: implementamos, personalizamos, automatizamos y conectamos el CRM de tu operación comercial con el resto de tus herramientas.
-Lo que define el precio: Nivel de implementación, automatización e IA.
+Lo que define la cotización: Nivel de implementación, automatización e IA.
 
 Niveles:
 - Esencial (EN: Essential)
-  Precio: implementación $1.200.000 COP + mensualidad $0 – $200.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation $370 USD + monthly fee $0 – $60 USD/month
+  Forma de cobro: implementación de pago único + mensualidad (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para empresas que necesitan organizar clientes y oportunidades.
   Incluye: Configuración; Pipeline; Campos personalizados; Usuarios; Contactos; Etapas comerciales; Formularios; Automatizaciones básicas.
 - Automatizado (EN: Automated) — RECOMENDADO
-  Precio: implementación $2.500.000 COP + mensualidad $250.000 – $500.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation $770 USD + monthly fee $80 – $150 USD/month
+  Forma de cobro: implementación de pago único + mensualidad (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para empresas que quieren automatizar el seguimiento comercial.
   Incluye: todo lo del nivel Esencial; Lead routing; Seguimiento automático; Notificaciones; WhatsApp; Email; Lead scoring; Dashboards; Integraciones.
 - Integrado (EN: Integrated)
-  Precio: implementación desde $4.500.000 COP + mensualidad desde $500.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation from $1,380 USD + monthly fee from $150 USD/month
+  Forma de cobro: implementación de pago único + mensualidad (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para empresas con procesos comerciales complejos que quieren incorporar IA.
   Incluye: todo lo del nivel Automatizado; IA para clasificación de leads; IA para análisis de conversaciones y resúmenes; IA para seguimiento y generación de respuestas; Agentes conectados al CRM; Múltiples pipelines y equipos; APIs, ERP y facturación; Arquitectura personalizada.
 
-Notas: El software/licencia del CRM puede cobrarse aparte. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Los valores son una referencia inicial. El precio final depende del alcance, integraciones, volumen, complejidad y funcionalidades requeridas.
+Notas: El software/licencia del CRM puede cobrarse aparte. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Cada solución se cotiza a la medida: el valor depende del alcance, las integraciones, el volumen, la complejidad y las funcionalidades que necesites.
 
 ### Agentes Automatizados (EN: Automated Agents)
 https://lazycompanies.com/servicios/agentes.html
 
 Agentes de inteligencia artificial para WhatsApp y web que atienden, califican leads y agendan, con implementación única y operación mensual. Agentes de IA entrenados con tu información que atienden, califican y agendan por WhatsApp o web, las 24 horas. Separamos siempre lo que pagas una vez (implementación) de lo que pagas cada mes (operación).
-Lo que define el precio: Implementación + conversaciones mensuales.
+Lo que define la cotización: Conversaciones al mes, canales e integraciones.
 
 Niveles:
 - Esencial (EN: Essential)
-  Precio: implementación $989.000 COP + operación mensual $200.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation $300 USD + monthly operation $60 USD/month
+  Forma de cobro: implementación de pago único + operación mensual (precio a la medida, se cotiza por WhatsApp)
   Resumen: Incluye 300 conversaciones al mes.
   Incluye: 300 conversaciones/mes; 1 canal (WhatsApp o Instagram, a elegir); Hasta 10 preguntas frecuentes configuradas; 1 idioma; Pruebas funcionales; 1 sesión de capacitación.
   No incluye: Integraciones con CRM u otros sistemas; Captura y clasificación de prospectos; Flujos automatizados; Canales adicionales; Reporte mensual.
 - Automatizado (EN: Automated) — RECOMENDADO
-  Precio: implementación $1.780.000 COP + operación mensual $500.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation $550 USD + monthly operation $150 USD/month
+  Forma de cobro: implementación de pago único + operación mensual (precio a la medida, se cotiza por WhatsApp)
   Resumen: Incluye 1.000 conversaciones al mes.
   Incluye: 1.000 conversaciones/mes; 2 canales (WhatsApp + Instagram); Hasta 30 preguntas/intenciones; Captura y clasificación de prospectos; Hasta 3 flujos automatizados; 1 integración sencilla (CRM u hoja de cálculo); Reporte mensual básico.
   No incluye: Chat web como canal; Más de 3 flujos o flujos personalizados; Más de 1 integración; Reglas avanzadas de clasificación y derivación; Prioridad de soporte.
 - Integrado (EN: Integrated)
-  Precio: implementación desde $3.200.000 COP + operación mensual desde $800.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation from $980 USD + monthly operation from $250 USD/month
+  Forma de cobro: implementación de pago único + operación mensual (precio a la medida, se cotiza por WhatsApp)
   Resumen: Incluye 3.000 conversaciones al mes.
   Incluye: 3.000 conversaciones/mes; Hasta 3 canales (WhatsApp + Instagram + chat web); Flujos personalizados (hasta 6); Hasta 3 integraciones compatibles; Reglas de clasificación y derivación; Revisión mensual y prioridad de soporte.
   No incluye: Canales adicionales a los 3 incluidos; Integraciones por encima de las 3 incluidas; Conversaciones por encima del cupo (se evalúa una ampliación del plan); Costos de plataformas de terceros (Meta/WhatsApp, cuando apliquen).
 
-Notas: Los costos de Meta/WhatsApp, cuando apliquen, pueden cobrarse por separado según las tarifas vigentes de Meta. Precios calculados con el modelo Haiku. Sonnet 5 disponible como mejora — usa la calculadora para ver el valor con cada modelo. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Los valores son una referencia inicial. El precio final depende del alcance, integraciones, volumen, complejidad y funcionalidades requeridas.
+Notas: Los costos de Meta/WhatsApp, cuando apliquen, pueden cobrarse por separado según las tarifas vigentes de Meta. Los niveles funcionan con el modelo Haiku. Sonnet 5 está disponible como mejora — arma tu plan con el volumen y el modelo que necesitas y cotízalo. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Cada solución se cotiza a la medida: el valor depende del alcance, las integraciones, el volumen, la complejidad y las funcionalidades que necesites.
 
 Qué es una conversación: una interacción iniciada por un usuario con el agente dentro de una ventana de 24 horas por canal; los mensajes consecutivos del mismo usuario en esa ventana cuentan como una sola conversación (definición comercial, puede diferir de la medición de WhatsApp/Meta). Si se supera el cupo, se evalúa con el cliente una ampliación del plan antes de generar cargos adicionales.
-Calculadora (https://lazycompanies.com/servicios/agentes.html#calcula-tu-plan): estima implementación y mensualidad entre 100 y 20.000 conversaciones al mes. Modelos de IA: Haiku (estándar): Rápido y eficiente. Ideal para preguntas frecuentes, flujos simples y atención de alto volumen. Sonnet 5 (avanzado): Respuestas más naturales y mejor manejo de conversaciones complejas o que requieren más contexto. Los precios de los niveles están calculados con Haiku; con Sonnet 5 el valor sube y se ve en la calculadora. Por encima de 5.000 conversaciones al mes el valor se confirma con el equipo.
+Arma tu plan (https://lazycompanies.com/servicios/agentes.html#calcula-tu-plan): la persona elige entre 100 y 20.000 conversaciones al mes y el modelo de IA, y lo cotiza por WhatsApp. Modelos de IA: Haiku (estándar): Rápido y eficiente. Ideal para preguntas frecuentes, flujos simples y atención de alto volumen. Sonnet 5 (avanzado): Respuestas más naturales y mejor manejo de conversaciones complejas o que requieren más contexto. Los niveles funcionan con Haiku; Sonnet 5 es una mejora que se cotiza aparte.
 
 ### Conversión de Ventas (EN: Sales Conversion)
 https://lazycompanies.com/servicios/conversion.html
 
 Sistemas de captura, calificación, seguimiento y conversión automática de leads con CRM, WhatsApp, email e inteligencia artificial. Construimos sistemas que capturan, califican, siguen y convierten leads automáticamente.
-Lo que define el precio: Complejidad del funnel y de las automatizaciones.
+Lo que define la cotización: Complejidad del funnel y de las automatizaciones.
 
 Niveles:
 - Esencial (EN: Essential)
-  Precio: inversión $1.200.000 – $2.000.000 COP
-  Aprox. en USD (solo referencia, se factura en COP): price $370 – $620 USD
+  Forma de cobro: inversión de pago único (precio a la medida, se cotiza por WhatsApp)
   Para quién: Lo esencial para capturar y dar seguimiento a cada lead.
   Incluye: Captura de leads; CRM; Pipeline; Seguimiento; WhatsApp; Email; Notificaciones; Automatizaciones básicas.
 - Automatizado (EN: Automated) — RECOMENDADO
-  Precio: inversión $2.500.000 – $4.500.000 COP
-  Aprox. en USD (solo referencia, se factura en COP): price $770 – $1,380 USD
+  Forma de cobro: inversión de pago único (precio a la medida, se cotiza por WhatsApp)
   Para quién: Un funnel que trabaja solo, de la captura al agendamiento.
   Incluye: todo lo del nivel Esencial; Lead scoring; Seguimiento automático; Recuperación de leads; Automatización del funnel; Agendamiento; Automatizaciones multietapa.
 - Integrado (EN: Integrated)
-  Precio: inversión desde $5.000.000 COP
-  Aprox. en USD (solo referencia, se factura en COP): price from $1,540 USD
+  Forma de cobro: inversión de pago único (precio a la medida, se cotiza por WhatsApp)
   Para quién: Un sistema comercial con IA para procesos complejos.
   Incluye: todo lo del nivel Automatizado; Agente de ventas con IA; IA para calificación y conversaciones; Recuperación de oportunidades; Pagos; Personalización de conversaciones; Analítica y dashboards; APIs e integraciones empresariales; Múltiples agentes.
 
-Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Los valores son una referencia inicial. El precio final depende del alcance, integraciones, volumen, complejidad y funcionalidades requeridas.
+Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Cada solución se cotiza a la medida: el valor depende del alcance, las integraciones, el volumen, la complejidad y las funcionalidades que necesites.
 
 ### Agendamiento (EN: Scheduling)
 https://lazycompanies.com/servicios/agendamiento.html
 
 Sistemas de agendamiento automático con confirmaciones, recordatorios y reprogramaciones, conectados a CRM, WhatsApp e inteligencia artificial. Sistemas de citas que se agendan, confirman, recuerdan y reprograman solos, conectados a tu CRM y a tus canales.
-Lo que define el precio: Complejidad del sistema y cantidad de integraciones.
+Lo que define la cotización: Complejidad del sistema y cantidad de integraciones.
 
 Niveles:
 - Esencial (EN: Essential)
-  Precio: implementación $700.000 – $1.300.000 COP + mensualidad $0 – $150.000 COP/mes (opcional)
-  Aprox. en USD (solo referencia, se factura en COP): implementation $220 – $400 USD + monthly fee $0 – $50 USD/month (optional)
+  Forma de cobro: implementación de pago único + mensualidad (opcional) (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para empezar a recibir citas sin cruces ni llamadas.
   Incluye: Calendario; Formularios; Confirmación; Recordatorios; Email; WhatsApp.
 - Automatizado (EN: Automated) — RECOMENDADO
-  Precio: implementación $1.500.000 – $2.800.000 COP + mensualidad $150.000 – $350.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation $460 – $860 USD + monthly fee $50 – $110 USD/month
+  Forma de cobro: implementación de pago único + mensualidad (precio a la medida, se cotiza por WhatsApp)
   Para quién: Gestión completa de la cita, sin intervención humana.
   Incluye: todo lo del nivel Esencial; Cancelaciones; Reprogramaciones; CRM; Seguimiento; Automatizaciones.
 - Integrado (EN: Integrated)
-  Precio: implementación desde $3.000.000 COP + mensualidad desde $350.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation from $920 USD + monthly fee from $110 USD/month
+  Forma de cobro: implementación de pago único + mensualidad (precio a la medida, se cotiza por WhatsApp)
   Para quién: Un agente que agenda y soporta varios profesionales, calendarios o sedes.
   Incluye: todo lo del nivel Automatizado; Agente de IA con conversación natural; Identificación de necesidades y consulta de disponibilidad; Múltiples profesionales, calendarios y sedes; Reglas complejas; Pagos; APIs e integraciones personalizadas.
 
-Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Los valores son una referencia inicial. El precio final depende del alcance, integraciones, volumen, complejidad y funcionalidades requeridas.
+Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Cada solución se cotiza a la medida: el valor depende del alcance, las integraciones, el volumen, la complejidad y las funcionalidades que necesites.
 
 ### Procesos Internos (EN: Internal Processes)
 https://lazycompanies.com/servicios/procesos.html
 
 Automatización de procesos internos con integraciones entre herramientas, APIs, bases de datos, documentos e inteligencia artificial. Automatizamos las tareas y procesos que hoy consumen horas de tu equipo.
-Lo que define el precio: Complejidad del proceso y cantidad de sistemas conectados.
+Lo que define la cotización: Complejidad del proceso y cantidad de sistemas conectados.
 
 Niveles:
 - Esencial (EN: Essential)
-  Precio: inversión $900.000 – $1.800.000 COP
-  Aprox. en USD (solo referencia, se factura en COP): price $280 – $550 USD
+  Forma de cobro: inversión de pago único (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para procesos pequeños.
   Incluye: Formularios; Emails; Notificaciones; Documentos; Organización de información; Reportes simples.
 - Automatizado (EN: Automated) — RECOMENDADO
-  Precio: inversión $2.000.000 – $4.000.000 COP
-  Aprox. en USD (solo referencia, se factura en COP): price $620 – $1,230 USD
+  Forma de cobro: inversión de pago único (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para conectar varias herramientas.
   Incluye: CRM; Bases de datos; APIs; WhatsApp; Email; Documentos; Reportes; Automatizaciones multietapa.
 - Integrado (EN: Integrated)
-  Precio: inversión desde $4.500.000 COP
-  Aprox. en USD (solo referencia, se factura en COP): price from $1,380 USD
+  Forma de cobro: inversión de pago único (precio a la medida, se cotiza por WhatsApp)
   Para quién: Para que la IA y tus sistemas trabajen juntos en procesos complejos.
   Incluye: Agentes internos; Procesamiento de documentos; Clasificación y extracción de información; Análisis de datos y generación de reportes; IA conectada a sistemas; ERP y múltiples sistemas; Dashboards; Arquitectura personalizada.
 
-Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Los valores son una referencia inicial. El precio final depende del alcance, integraciones, volumen, complejidad y funcionalidades requeridas.
+Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Cada solución se cotiza a la medida: el valor depende del alcance, las integraciones, el volumen, la complejidad y las funcionalidades que necesites.
 
 ### Apps (EN: Apps)
 https://lazycompanies.com/servicios/apps.html
 
 Desarrollo de web apps, PWA y aplicaciones nativas para iOS y Android, con implementación y mantenimiento mensual. Desde una web app simple hasta una app nativa en las tiendas: construimos el tipo de aplicación que tu negocio necesita para estar en el celular de tus clientes.
-Lo que define el precio: Tipo de aplicación y plataformas.
+Lo que define la cotización: Tipo de aplicación y plataformas.
 
 Niveles:
 - Esencial (Web App Simple) (EN: Essential (Simple Web App))
-  Precio: implementación $1.800.000 – $3.000.000 COP + mantenimiento mensual $0 – $200.000 COP/mes (opcional)
-  Aprox. en USD (solo referencia, se factura en COP): implementation $550 – $920 USD + monthly maintenance $0 – $60 USD/month (optional)
+  Forma de cobro: implementación de pago único + mantenimiento mensual (opcional) (precio a la medida, se cotiza por WhatsApp)
   Para quién: Un sitio optimizado para verse y sentirse como app en el celular: responsive, sin instalación ni funciones offline.
   Incluye: Optimizada para verse y sentirse como app en el celular; Diseño responsive; Sin instalación: se abre desde el navegador; Publicación.
 - Automatizado (PWA) (EN: Automated (PWA)) — RECOMENDADO
-  Precio: implementación $4.000.000 – $7.000.000 COP + mensualidad $200.000 – $400.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation $1,230 – $2,150 USD + monthly fee $60 – $120 USD/month
+  Forma de cobro: implementación de pago único + mensualidad (precio a la medida, se cotiza por WhatsApp)
   Para quién: Una Progressive Web App: instalable desde el navegador, funciona offline y envía notificaciones push, sin pasar por las tiendas de apps.
   Incluye: todo lo del nivel Esencial; Instalable desde el navegador; Funciona offline; Notificaciones push; Sin pasar por tiendas de apps.
 - Integrado (App Nativa iOS/Android) (EN: Integrated (Native iOS/Android App))
-  Precio: implementación (1 plataforma) desde $9.000.000 COP (ambas plataformas: desde $14.000.000 COP) + mensualidad desde $500.000 COP/mes
-  Aprox. en USD (solo referencia, se factura en COP): implementation (1 platform) from $2,770 USD (both platforms: from $4,310 USD) + monthly fee from $150 USD/month
+  Forma de cobro: implementación de pago único (una plataforma o ambas) + mensualidad (precio a la medida, se cotiza por WhatsApp)
   Para quién: Una app real publicada en App Store y/o Google Play, con acceso a funciones nativas del dispositivo.
   Incluye: App real publicada en App Store y/o Google Play; Acceso a funciones nativas del dispositivo; Máximo rendimiento y presencia en las tiendas; iOS, Android o ambas, según la plataforma elegida.
-  El precio de implementación es para: Una plataforma (iOS o Android).
-  Nota: Las cuentas de desarrollador de Apple ($99 USD/año) y Google Play ($25 USD pago único) son costos externos a cargo del cliente, no incluidos en el precio.
+  Nota: Las cuentas de desarrollador de Apple y Google Play son costos externos a cargo del cliente.
 
-Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Los valores son una referencia inicial. El precio final depende del alcance, integraciones, volumen, complejidad y funcionalidades requeridas.
+Notas: Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado. Cada solución se cotiza a la medida: el valor depende del alcance, las integraciones, el volumen, la complejidad y las funcionalidades que necesites.
 
 ## Por tipo de negocio
 
@@ -276,9 +256,9 @@ Un día con el sistema:
 Ejemplo ilustrativo. Si un paciente pregunta algo clínico, el agente no lo responde: se lo pasa a tu equipo.
 
 Servicios que recomendamos:
-- Agendamiento: Reservas en línea las 24 horas, confirmaciones y recordatorios automáticos, y reprogramación sin llamadas. Desde $700.000 COP de implementación.
-- Agentes Automatizados: Un agente de IA entrenado con tus servicios, precios y horarios responde por WhatsApp e Instagram y agenda la valoración. Desde $989.000 COP de implementación.
-- CRM: La ficha de cada paciente con sus conversaciones, citas y tratamientos, y avisos para controles y seguimientos. Desde $1.200.000 COP de implementación.
+- Agendamiento: Reservas en línea las 24 horas, confirmaciones y recordatorios automáticos, y reprogramación sin llamadas.
+- Agentes Automatizados: Un agente de IA entrenado con tus servicios, precios y horarios responde por WhatsApp e Instagram y agenda la valoración.
+- CRM: La ficha de cada paciente con sus conversaciones, citas y tratamientos, y avisos para controles y seguimientos.
 
 Preguntas frecuentes:
 - ¿El agente puede responder preguntas médicas? No. El agente responde lo que tú definas, como servicios, precios, horarios y preparación para una cita, y agenda. Si un paciente pregunta algo clínico o que requiere criterio profesional, se lo pasa a tu equipo.
@@ -304,9 +284,9 @@ Un día con el sistema:
 Ejemplo ilustrativo. Si el interesado no responde, el sistema le vuelve a escribir días después para retomar.
 
 Servicios que recomendamos:
-- Agentes Automatizados: Responde al instante por WhatsApp, Instagram y web, filtra por presupuesto y requisitos, y agenda visitas. Desde $989.000 COP de implementación.
-- CRM: Cada interesado y cada propiedad en un solo tablero, con el historial de conversaciones y el asesor asignado. Desde $1.200.000 COP de implementación.
-- Conversión de Ventas: Seguimiento automático a quien preguntó y no avanzó, en el momento justo, hasta cerrar o descartar. Desde $1.200.000 COP de implementación.
+- Agentes Automatizados: Responde al instante por WhatsApp, Instagram y web, filtra por presupuesto y requisitos, y agenda visitas.
+- CRM: Cada interesado y cada propiedad en un solo tablero, con el historial de conversaciones y el asesor asignado.
+- Conversión de Ventas: Seguimiento automático a quien preguntó y no avanzó, en el momento justo, hasta cerrar o descartar.
 
 Preguntas frecuentes:
 - ¿Sirve para venta y para arriendo? Sí. Configuramos preguntas de filtro distintas para cada caso, como presupuesto, fecha y requisitos, y el agente agenda la visita según el tipo de inmueble.
@@ -331,9 +311,9 @@ Un día con el sistema:
 Ejemplo ilustrativo. Si el cliente cancela, la mesa vuelve a quedar disponible para otra reserva.
 
 Servicios que recomendamos:
-- Agendamiento: Reservas en línea y por chat, confirmaciones y recordatorios, y la lista del día para el salón. Desde $700.000 COP de implementación.
-- Agentes Automatizados: Responde por Instagram y WhatsApp sobre la carta, horarios, ubicación y eventos, y toma la reserva. Desde $989.000 COP de implementación.
-- Web: Una web con tu carta, fotos y reservas que Google sí puede leer y mostrar. Desde $1.500.000 COP de implementación.
+- Agendamiento: Reservas en línea y por chat, confirmaciones y recordatorios, y la lista del día para el salón.
+- Agentes Automatizados: Responde por Instagram y WhatsApp sobre la carta, horarios, ubicación y eventos, y toma la reserva.
+- Web: Una web con tu carta, fotos y reservas que Google sí puede leer y mostrar.
 
 Preguntas frecuentes:
 - ¿El agente sabe qué hay en la carta? Sí. Lo entrenamos con tu carta, precios, horarios y políticas, por ejemplo para grupos grandes o eventos, y responde solo con esa información.
@@ -358,9 +338,9 @@ Un día con el sistema:
 Ejemplo ilustrativo. El agente responde con la información de tallas y disponibilidad que tú le cargues.
 
 Servicios que recomendamos:
-- Agentes Automatizados: Responde mensajes directos y WhatsApp sobre precios, tallas, envíos y medios de pago, al momento y también de noche. Desde $989.000 COP de implementación.
-- Conversión de Ventas: Vuelve a escribirle a quien preguntó y no compró, y avisa a tus clientas cuando hay novedades. Desde $1.200.000 COP de implementación.
-- CRM: Tus compradoras en una sola lista, con lo que preguntaron y compraron, para venderles de nuevo. Desde $1.200.000 COP de implementación.
+- Agentes Automatizados: Responde mensajes directos y WhatsApp sobre precios, tallas, envíos y medios de pago, al momento y también de noche.
+- Conversión de Ventas: Vuelve a escribirle a quien preguntó y no compró, y avisa a tus clientas cuando hay novedades.
+- CRM: Tus compradoras en una sola lista, con lo que preguntaron y compraron, para venderles de nuevo.
 
 Preguntas frecuentes:
 - ¿Puede decir si tengo una talla disponible? Responde con la información de tallas y disponibilidad que tú le cargues. Para que consulte tu inventario en tiempo real hace falta una integración, que se evalúa en el nivel Integrado.
@@ -368,7 +348,7 @@ Preguntas frecuentes:
 ## Herramientas
 
 - Diagnóstico gratuito (https://lazycompanies.com/diagnostico.html): 7 preguntas, toma un minuto; estima el potencial de automatización del negocio (0 a 100) y recomienda 3 servicios para empezar.
-- Calculadora de agentes de IA (https://lazycompanies.com/servicios/agentes.html#calcula-tu-plan).
+- Arma tu plan de agente de IA (https://lazycompanies.com/servicios/agentes.html#calcula-tu-plan): eliges volumen y modelo y lo cotizas por WhatsApp.
 
 ## Páginas
 

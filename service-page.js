@@ -1,5 +1,6 @@
 /* Lazy Company — render de las paginas servicios/*.html
-   Lee precios y funcionalidades de servicios.js (window.LazyCatalog). No contiene precios.
+   Lee niveles y funcionalidades de servicios.js (window.LazyCatalog). SIN PRECIOS: cada nivel muestra
+   "Precio a la medida", la forma de cobro (pago unico / mensualidad) y un boton "Cotizar" que abre WhatsApp.
    Parte 1 (makeView) es pura: la usa el navegador y tambien scripts/gen-pages.js en Node, que deja
    el HTML ya pintado en espanol para buscadores y robots de IA que no ejecutan JavaScript.
    En el navegador se vuelve a pintar igual (y en ingles si se cambia el idioma). */
@@ -7,22 +8,22 @@
   function b(es,en){ return {es:es,en:en}; }
 
   var UI = {
-    implementation: b('Implementación','Implementation'),
-    investment: b('Inversión','Investment'),
-    implSub: b('pago único','one-time'),
+    priceLabel: b('Precio','Price'),
+    custom: b('A la medida','Tailored'),
+    oneTime: b('Pago único','One-time'),
+    implOnce: b('Implementación (pago único)','Implementation (one-time)'),
+    investOnce: b('Inversión única','One-time investment'),
+    plus: b('+','+'),
     optional: b('opcional','optional'),
-    maint: b('Mantenimiento opcional','Optional maintenance'),
-    perMonth: b('/ mes','/ month'),
-    from: b('Desde','From'),
+    maint: b('mantenimiento mensual opcional','optional monthly maintenance'),
     rec: b('Recomendado','Recommended'),
     selected: b('Seleccionado','Selected'),
     include: b('Puede incluir','May include'),
     exclude: b('No incluye','Not included'),
-    reference: b('Tu referencia','Your reference'),
-    exact: b('El valor exacto se define según integraciones y complejidad.','The exact value is defined by integrations and complexity. Prices in USD are approximate.'),
-    fx: b('','Prices shown in USD (approx., based on COP rate).'),
-    cta: b('Solicitar cotización','Request a quote'),
-    ctaCard: b('Quiero esta solución','I want this solution'),
+    reference: b('Tu selección','Your selection'),
+    exact: b('Te enviamos la cotización por WhatsApp según el alcance, las integraciones y el volumen.','We send you the quote on WhatsApp based on scope, integrations and volume.'),
+    cta: b('Cotizar','Get a quote'),
+    ctaCard: b('Cotizar','Get a quote'),
     allPrev: b('Todo lo del nivel anterior','Everything in the previous level')
   };
 
@@ -35,72 +36,38 @@
     function lang(){ return getLang() === 'en' ? 'en' : 'es'; }
     function t(o){ return typeof o === 'string' ? o : o[lang()]; }
     function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    // ES: $1.000.000 COP  |  EN: $310 USD (aprox., tasa fija en servicios.js)
-    function cur(){ return lang()==='en' ? 'USD' : 'COP'; }
-    function moneyIn(n, l){
-      if(l==='en') return '$' + String(C.toUSD(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
-      return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-    }
-    function money(n){ return moneyIn(n, lang()); }
 
-    // precio unico, rango o "desde"
-    function rangeHTML(p){
-      if(p.from) return '<span class="p-from">'+esc(t(UI.from))+'</span><span class="pn">'+money(p.min)+'</span>';
-      if(p.exact) return '<span class="pn">'+money(p.min)+'</span>';
-      return '<span class="pn">'+money(p.min)+'</span><span class="pn pn2">– '+money(p.max)+(p.plus?'+':'')+'</span>';
-    }
-    function rangeTextIn(p, l){
-      if(p.from) return (l==='en' ? 'From ' : 'Desde ')+moneyIn(p.min, l);
-      if(p.exact) return moneyIn(p.min, l);
-      return moneyIn(p.min, l)+' – '+moneyIn(p.max, l)+(p.plus?'+':'');
-    }
-    function rangeText(p){ return rangeTextIn(p, lang()); }
-
-    var implLabel = function(v){ return t(v.monthly ? UI.implementation : UI.investment); };
-    var monLabel = function(v){ return t(v.monthlyLabel || s.monthlyLabel); };
-
-    var priceBlock = function(v){
-      var hasM = !!v.monthly;
-      var implFor = v.implFor ? '<p class="impl-for">'+esc(t(v.implFor))+'</p>' : '';
-      var implAlt = v.implAlt
-        ? '<p class="maint-line"><b>'+esc(t(v.implAlt.label))+'</b> '+esc(rangeText(v.implAlt.price))+' '+cur()+'</p>' : '';
-      var impl = '<div class="price-box'+(hasM?'':' single')+'"><span class="price-label">'+esc(implLabel(v))+(hasM ? ' <i>'+esc(t(UI.implSub))+'</i>' : '')+'</span>'+
-        '<div class="price">'+rangeHTML(v.impl)+' <span class="cop">'+cur()+'</span></div>'+implFor+implAlt+'</div>';
-      if(!hasM){
-        var maint = v.maint
-          ? '<p class="maint-line"><b>'+esc(t(UI.maint))+'</b> '+esc(rangeText(v.maint))+' '+cur()+' '+esc(t(UI.perMonth))+'</p>' : '';
-        return impl + maint;
-      }
-      var mon = '<div class="price-box alt"><span class="price-label">'+esc(monLabel(v))+(v.monthlyOptional ? ' <i>'+esc(t(UI.optional))+'</i>' : '')+'</span>'+
-        '<div class="price">'+rangeHTML(v.monthly)+' <span class="cop">'+cur()+' '+esc(t(UI.perMonth))+'</span></div></div>';
-      return '<div class="price-dual">'+impl+mon+'</div>';
+    // forma de cobro del nivel, sin montos (tarjetas, mensaje de WhatsApp, preguntas frecuentes y llms)
+    var describe = function(v, l){
+      var en = l==='en';
+      var lab = (v.monthlyLabel || s.monthlyLabel || b('Mensualidad','Monthly fee'))[l].toLowerCase();
+      var out = v.monthly ? (en ? 'one-time implementation' : 'implementación de pago único') : (en ? 'one-time investment' : 'inversión de pago único');
+      if(v.implFor) out += v.implAlt ? (en ? ' (one platform or both)' : ' (una plataforma o ambas)') : ' (' + v.implForShort[l] + ')';
+      if(v.monthly) out += ' + ' + lab + (v.monthlyOptional ? (en ? ' (optional)' : ' (opcional)') : '');
+      if(v.maint) out += ' + ' + t(UI.maint);
+      return out;
+    };
+    var billing = function(v){
+      var l = lang(), d = describe(v, l);
+      return d.charAt(0).toUpperCase() + d.slice(1);
     };
 
-    // descripcion del precio (mensaje de WhatsApp, preguntas frecuentes y schema), en el idioma l
-    var describe = function(v, l){
-      var en = l==='en', c = en ? 'USD' : 'COP';
-      var txt = function(p, suf){ return rangeTextIn(p, l).replace(/^(Desde|From) /, function(m){ return m.toLowerCase(); })+' '+c+(suf||''); };
-      var out = (v.monthly ? (en ? 'implementation ' : 'implementación ') : (en ? 'price ' : 'inversión ')) + (v.implForShort ? '(' + v.implForShort[l] + ') ' : '') + txt(v.impl);
-      if(v.implAlt) out += ' (' + (en ? 'both platforms: ' : 'ambas plataformas: ') + txt(v.implAlt.price) + ')';
-      if(v.monthly){
-        var lab = (v.monthlyLabel || s.monthlyLabel)[l].toLowerCase() + ' ';
-        out += ' + ' + lab + txt(v.monthly, en ? '/month' : '/mes') + (v.monthlyOptional ? (en ? ' (optional)' : ' (opcional)') : '');
-      }
-      if(v.maint) out += ' + ' + (en ? 'optional maintenance ' : 'mantenimiento opcional ') + txt(v.maint, en ? '/month' : '/mes');
-      return out;
+    var priceBlock = function(v){
+      return '<div class="price-box quote-box"><span class="price-label">'+esc(t(UI.priceLabel))+'</span>'+
+        '<div class="price"><span class="pn">'+esc(t(UI.custom))+'</span></div>'+
+        '<p class="maint-line">'+esc(billing(v))+'</p></div>';
     };
 
     var waLink = function(v){
       var en = lang()==='en';
-      var msg = (en ? 'Hi, I’d like a quote for: ' : 'Hola, quiero cotizar: ') + t(s.name) + ' – ' + (en ? 'level ' : 'nivel ') + t(v.name) + (v.sub ? ' (' + t(v.sub) + ')' : '') + '. ' + (en ? 'Reference seen: ' : 'Referencia vista: ') + describe(v, lang());
-      if(en) msg += ' (approx.; in COP: ' + describe(v, 'es') + ')';
+      var msg = (en ? 'Hi, I’d like a quote for: ' : 'Hola, quiero cotizar: ') + t(s.name) + ' – ' + (en ? 'level ' : 'nivel ') + t(v.name) + (v.sub ? ' (' + t(v.sub) + ')' : '') + '.';
       return 'https://wa.me/'+C.WA+'?text='+encodeURIComponent(msg);
     };
 
     var li = function(f){ return '<li>'+esc(f === C.PREV ? t(UI.allPrev) : t(f))+'</li>'; };
 
     return {
-      service: s, UI: UI, describe: describe, rangeTextIn: rangeTextIn, esc: esc,
+      service: s, UI: UI, describe: describe, waLink: waLink, esc: esc,
       // arranca en el nivel recomendado
       recIndex: Math.max(0, s.variants.map(function(v){ return !!v.rec; }).indexOf(true)),
 
@@ -109,8 +76,6 @@
           return '<button type="button" class="chip'+(i===sel?' on':'')+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+esc(t(vr.name) + (vr.sub ? ' · ' + t(vr.sub) : ''))+'</button>';
         }).join('');
       },
-
-      fxText: function(){ return t(UI.fx); },
 
       gridHTML: function(sel){
         return s.variants.map(function(vr,i){
@@ -142,12 +107,9 @@
 
       barHTML: function(sel){
         var v = s.variants[sel];
-        var barPrice = '<div class="bar-prices"><div><span>'+esc(implLabel(v) + (v.implForShort ? ' · ' + t(v.implForShort) : ''))+'</span><b>'+rangeText(v.impl)+' '+cur()+'</b></div>'+
-          (v.monthly ? '<div><span>'+esc(monLabel(v))+(v.monthlyOptional ? ' ('+esc(t(UI.optional))+')' : '')+'</span><b>'+rangeText(v.monthly)+' '+cur()+' '+esc(t(UI.perMonth))+'</b></div>' : '')+
-          '</div>';
-        return '<div class="quote-inner"><div class="bar-info"><span class="bar-ref">'+esc(t(UI.reference))+' · '+esc(t(v.name) + (v.sub ? ' · ' + t(v.sub) : ''))+'</span>'+barPrice+
+        return '<div class="quote-inner"><div class="bar-info"><span class="bar-ref">'+esc(t(UI.reference))+' · '+esc(t(s.name))+' · '+esc(t(v.name) + (v.sub ? ' · ' + t(v.sub) : ''))+'</span>'+
           '<span class="bar-exact">'+esc(t(UI.exact))+'</span></div>'+
-          '<a class="btn-primary bar-cta" href="'+waLink(v)+'" target="_blank" rel="noopener">'+esc(t(UI.cta))+'</a></div>';
+          '<a class="btn-primary bar-cta" href="'+waLink(v)+'" target="_blank" rel="noopener">'+esc(t(UI.cta))+' →</a></div>';
       }
     };
   }
@@ -172,10 +134,6 @@
       elChips.innerHTML = V.chipsHTML(sel);
 
       elGrid.setAttribute('data-n', s.variants.length);
-      var fx = document.getElementById('fx-note');
-      if(!fx){ fx = document.createElement('p'); fx.id = 'fx-note'; fx.className = 'fx-note'; elGrid.parentNode.insertBefore(fx, elGrid); }
-      fx.textContent = V.fxText(); fx.hidden = document.documentElement.lang !== 'en';
-
       elGrid.innerHTML = V.gridHTML(sel);
 
       var tn = document.getElementById('tier-note');

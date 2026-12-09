@@ -1,6 +1,6 @@
 /*
  * sectores.js — contenido de las paginas por tipo de negocio (sectores/*.html). Lo usa gen-pages.js.
- * Reglas: nada de cifras, clientes ni resultados inventados; los precios salen de servicios.js.
+ * Reglas: nada de cifras, clientes ni resultados inventados; sin precios: todo se cotiza por WhatsApp (decision 2026-12-09).
  * Cada sector recomienda 3 servicios (keys de servicios.js) con una frase propia de ese negocio.
  * La linea de tiempo es un ejemplo ilustrativo y la pagina lo dice.
  */
@@ -14,7 +14,7 @@ module.exports = [
     key: 'clinicas',
     name: b('Clínicas', 'Clinics'),
     title: 'Automatización con IA para clínicas y centros de estética | Lazy Company',
-    desc: 'Agentes de IA para WhatsApp, agendamiento automático y CRM para clínicas, consultorios y centros de estética en Colombia: citas que se agendan, confirman y recuerdan solas. Precios de referencia en COP.',
+    desc: 'Agentes de IA para WhatsApp, agendamiento automático y CRM para clínicas, consultorios y centros de estética en Colombia: citas que se agendan, confirman y recuerdan solas. Cotización a la medida por WhatsApp.',
     ogdesc: 'Citas que se agendan, confirman y recuerdan solas, y pacientes que reciben respuesta a cualquier hora.',
     audience: 'Clínicas, consultorios y centros de estética',
     label: b('Para clínicas, consultorios y centros de estética', 'For clinics, practices and aesthetic centers'),
@@ -68,7 +68,7 @@ module.exports = [
     key: 'inmobiliarias',
     name: b('Inmobiliarias', 'Real estate'),
     title: 'Agentes de IA y CRM para inmobiliarias | Lazy Company',
-    desc: 'Agentes de IA para WhatsApp, CRM y seguimiento automático para inmobiliarias en Colombia: respuesta inmediata a cada interesado, filtro por presupuesto y visitas agendadas. Precios de referencia en COP.',
+    desc: 'Agentes de IA para WhatsApp, CRM y seguimiento automático para inmobiliarias en Colombia: respuesta inmediata a cada interesado, filtro por presupuesto y visitas agendadas. Cotización a la medida por WhatsApp.',
     ogdesc: 'Cada interesado recibe respuesta al momento, se filtra por presupuesto y su visita queda agendada.',
     audience: 'Inmobiliarias y agentes inmobiliarios',
     label: b('Para inmobiliarias y agentes inmobiliarios', 'For real estate agencies and agents'),
@@ -119,7 +119,7 @@ module.exports = [
     key: 'restaurantes',
     name: b('Restaurantes', 'Restaurants'),
     title: 'Reservas automáticas y agentes de IA para restaurantes | Lazy Company',
-    desc: 'Reservas automáticas, agentes de IA para WhatsApp e Instagram y webs para restaurantes, cafés y bares en Colombia: reservas confirmadas y mensajes respondidos sin soltar el servicio. Precios de referencia en COP.',
+    desc: 'Reservas automáticas, agentes de IA para WhatsApp e Instagram y webs para restaurantes, cafés y bares en Colombia: reservas confirmadas y mensajes respondidos sin soltar el servicio. Cotización a la medida por WhatsApp.',
     ogdesc: 'Reservas que se confirman solas y mensajes respondidos mientras tu equipo atiende el salón.',
     audience: 'Restaurantes, cafés y bares',
     label: b('Para restaurantes, cafés y bares', 'For restaurants, cafés and bars'),
@@ -170,7 +170,7 @@ module.exports = [
     key: 'tiendas-de-ropa',
     name: b('Tiendas de ropa', 'Clothing stores'),
     title: 'Agentes de IA para tiendas de ropa en Instagram y WhatsApp | Lazy Company',
-    desc: 'Agentes de IA para Instagram y WhatsApp, CRM y seguimiento automático para tiendas de ropa y marcas de moda en Colombia: precios, tallas y envíos respondidos al instante. Precios de referencia en COP.',
+    desc: 'Agentes de IA para Instagram y WhatsApp, CRM y seguimiento automático para tiendas de ropa y marcas de moda en Colombia: precios, tallas y envíos respondidos al instante. Cotización a la medida por WhatsApp.',
     ogdesc: 'Precios, tallas y envíos respondidos al instante, y seguimiento a quien preguntó y no compró.',
     audience: 'Tiendas de ropa y marcas de moda',
     label: b('Para tiendas de ropa y marcas de moda', 'For clothing stores and fashion brands'),

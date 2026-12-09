@@ -1,6 +1,7 @@
-/* Lazy Company — calculadora "Calcula tu plan" (solo servicios/agentes.html)
-   Toda la logica y los valores viven en servicios.js (C.estimateAgent y SERVICES.agentes.calc).
-   Este archivo solo dibuja el control y lo conecta. Muestra unicamente precio de venta. */
+/* Lazy Company — "Arma tu plan" (solo servicios/agentes.html)
+   SIN PRECIOS: el visitante elige conversaciones al mes y modelo de IA, y el boton "Cotizar" abre
+   WhatsApp con esa configuracion. La configuracion (rango, marcas, modelos) vive en servicios.js
+   (SERVICES.agentes.calc). Este archivo solo dibuja el control y lo conecta. */
 (function(){
   var C = window.LazyCatalog;
   var s = C && C.SERVICES && C.SERVICES.agentes;
@@ -12,20 +13,15 @@
   function b(es,en){ return {es:es,en:en}; }
   function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function fmtNum(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang()==='en' ? ',' : '.'); }
-  function money(n){ return '$' + fmtNum(lang()==='en' ? C.toUSD(n) : n); }
-  function cur(){ return lang()==='en' ? 'USD' : 'COP'; }
 
   var TXT = {
     volLabel:  b('Conversaciones por mes','Conversations per month'),
     modelLabel:b('Modelo de IA','AI model'),
-    implLabel: b('Implementación estimada','Estimated implementation'),
-    implSub:   b('pago único','one-time'),
-    monLabel:  b('Mensualidad estimada','Estimated monthly fee'),
-    perMonth:  b('/ mes','/ month'),
-    cta:       b('Cotizar por WhatsApp','Quote on WhatsApp'),
-    hv:        b('Para este volumen, el valor final se confirma con nuestro equipo según infraestructura y soporte requerido.','For this volume, the final price is confirmed with our team based on the infrastructure and support required.'),
-    foot:      b('Estimado de referencia. El valor final se confirma según integraciones y complejidad del proyecto.','Reference estimate. The final price is confirmed according to the project’s integrations and complexity.'),
-    fx:        b('','Prices shown in USD (approx., based on COP rate).'),
+    sumLabel:  b('Tu plan','Your plan'),
+    model:     b('Modelo','Model'),
+    billing:   b('Implementación (pago único) + operación mensual','Implementation (one-time) + monthly operation'),
+    cta:       b('Cotizar','Get a quote'),
+    foot:      b('Te enviamos la cotización por WhatsApp según el volumen, el modelo, las integraciones y la complejidad del proyecto.','We send you the quote on WhatsApp based on volume, model, integrations and project complexity.'),
     unit:      b('conversaciones/mes','conversations/month')
   };
 
@@ -64,20 +60,17 @@
         '<div class="calc-models" role="radiogroup" aria-labelledby="calc-model-lab">'+modelsHTML+'</div>'+
       '</div>'+
       '<div class="calc-out" aria-live="polite">'+
-        '<div class="price-dual">'+
-          '<div class="price-box"><span class="price-label"><span data-k="implLabel"></span> <i data-k="implSub"></i></span><div class="price" id="calc-impl"></div></div>'+
-          '<div class="price-box alt"><span class="price-label" data-k="monLabel"></span><div class="price" id="calc-mon"></div></div>'+
-        '</div>'+
-        '<p class="fine" id="calc-hv" data-k="hv" hidden></p>'+
-        '<p class="fx-note" id="calc-fx" hidden></p>'+
+        '<div class="price-box quote-box"><span class="price-label" data-k="sumLabel"></span>'+
+          '<div class="price" id="calc-sum"></div>'+
+          '<p class="maint-line" id="calc-model"></p>'+
+          '<p class="maint-line" data-k="billing"></p></div>'+
         '<a class="btn-primary calc-cta" id="calc-cta" href="#" target="_blank" rel="noopener" data-k="cta"></a>'+
       '</div>'+
     '</div>'+
     '<p class="calc-foot" data-k="foot"></p>';
 
   var elNum = root.querySelector('#calc-num'), elRange = root.querySelector('#calc-range');
-  var elImpl = root.querySelector('#calc-impl'), elMon = root.querySelector('#calc-mon');
-  var elHv = root.querySelector('#calc-hv'), elFx = root.querySelector('#calc-fx'), elCta = root.querySelector('#calc-cta');
+  var elSum = root.querySelector('#calc-sum'), elModel = root.querySelector('#calc-model'), elCta = root.querySelector('#calc-cta');
 
   function modelObj(id){ return cfg.models.filter(function(m){ return m.id === id; })[0]; }
 
@@ -92,7 +85,6 @@
       el.textContent = v;
     });
     [].forEach.call(root.querySelectorAll('.tick'), function(t){ t.textContent = fmtNum(+t.getAttribute('data-c')); t.setAttribute('aria-label', fmtNum(+t.getAttribute('data-c')) + ' ' + TXT.unit[l]); });
-    elFx.textContent = TXT.fx[l]; elFx.hidden = l !== 'en';
   }
 
   function fillTrack(){
@@ -101,22 +93,14 @@
   }
 
   function update(){
-    var e = C.estimateAgent(conv, model);
-    elImpl.innerHTML = '<span class="pn">'+money(e.impl)+'</span> <span class="cop">'+cur()+'</span>';
-    elMon.innerHTML  = '<span class="pn">'+money(e.monthly)+'</span> <span class="cop">'+cur()+' '+esc(TXT.perMonth[lang()])+'</span>';
-    elHv.hidden = !(conv > cfg.highVolume);
-    elRange.setAttribute('aria-valuetext', fmtNum(conv)+' '+TXT.unit[lang()]);
-
     var l = lang(), en = l === 'en', m = modelObj(model);
-    var part = function(ll){ var c = ll === 'en' ? 'USD' : 'COP';
-      return (ll==='en' ? 'implementation ' : 'implementación ') + money2(e.impl, ll) + ' ' + c + ' + ' + (ll==='en' ? 'monthly fee ' : 'mensualidad ') + money2(e.monthly, ll) + ' ' + c + (ll==='en' ? '/month' : '/mes'); };
-    var msg = (en ? 'Hi, I used the agent calculator. Model: ' : 'Hola, usé la calculadora de agentes. Modelo: ') + m.name[l] +
-      (en ? ', conversations per month: ' : ', conversaciones/mes: ') + fmtNum(conv) +
-      (en ? '. Estimate: ' : '. Estimado: ') + part(l) +
-      (en ? ' (approx.; in COP: ' + part('es') + ')' : '.');
+    elSum.innerHTML = '<span class="pn">'+esc(fmtNum(conv))+'</span> <span class="cop">'+esc(TXT.unit[l])+'</span>';
+    elModel.innerHTML = '<b>'+esc(TXT.model[l])+'</b> '+esc(m.name[l])+' ('+esc(m.label[l])+')';
+    elRange.setAttribute('aria-valuetext', fmtNum(conv)+' '+TXT.unit[l]);
+    var msg = (en ? 'Hi, I’d like a quote for an AI agent. Model: ' : 'Hola, quiero cotizar un agente de IA. Modelo: ') + m.name[l] +
+      (en ? ', conversations per month: ' : ', conversaciones al mes: ') + fmtNum(conv) + '.';
     elCta.href = 'https://wa.me/' + C.WA + '?text=' + encodeURIComponent(msg);
   }
-  function money2(n, ll){ return '$' + String(ll==='en' ? C.toUSD(n) : n).replace(/\B(?=(\d{3})+(?!\d))/g, ll==='en' ? ',' : '.'); }
 
   elRange.addEventListener('input', function(){
     conv = posToConv(+elRange.value); elNum.value = conv; fillTrack(); update();

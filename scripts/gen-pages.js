@@ -9,10 +9,13 @@
  *
  * Cuando correrlo: al cambiar la plantilla comun (nav, footer, chat, <head>, versiones ?v=N de
  * css/js), los textos de cabecera de un servicio, o al agregar/quitar un servicio.
- * Tambien hay que correrlo al cambiar precios, niveles o features en servicios.js: el HTML sale
- * ya pintado en espanol (tarjetas, notas, preguntas frecuentes y schema) para que Google y los
- * robots de IA, que muchas veces no ejecutan JavaScript, lean los precios. service-page.js lo
- * vuelve a pintar igual en el navegador. Tambien regenera llms.txt (resumen para IAs).
+ * Tambien hay que correrlo al cambiar niveles o features en servicios.js: el HTML sale ya pintado
+ * en espanol (tarjetas, notas, preguntas frecuentes y schema) para que Google y los robots de IA,
+ * que muchas veces no ejecutan JavaScript, lo lean. service-page.js lo vuelve a pintar igual en el
+ * navegador. Tambien regenera llms.txt (resumen para IAs).
+ *
+ * SIN PRECIOS (decision de Marcos, 2026-12-09): ninguna pagina ni llms*.txt publica montos.
+ * Cada nivel/plan lleva un boton "Cotizar" a WhatsApp. Lista interna: Desktop/Lazy company/precios-internos/.
  *
  * Uso (desde la raiz del repo):   node scripts/gen-pages.js
  * Probar sin tocar el repo:       node scripts/gen-pages.js <carpeta-de-salida>
@@ -44,8 +47,8 @@ const S = [
   { key:'web', faqWhat:{es:'una página web a la medida',en:'a custom website'}, num:'01',
     name:{es:'Web',en:'Web'},
     title:'Páginas web y sistemas web a la medida | Lazy Company',
-    desc:'Páginas y sistemas web a la medida en Colombia: desde una web profesional hasta webs con IA, CRM y automatizaciones. Niveles de solución y rangos de inversión en COP.',
-    ogdesc:'Webs a la medida, conectadas a CRM, agendamiento e IA. Explora niveles y rangos de inversión.',
+    desc:'Páginas y sistemas web a la medida en Colombia: desde una web profesional hasta webs con IA, CRM y automatizaciones. Niveles de solución y cotización a la medida.',
+    ogdesc:'Webs a la medida, conectadas a CRM, agendamiento e IA. Explora los niveles y cotiza el tuyo.',
     h1:{es:'Una web que <em>captura, responde y convierte</em>',en:'A website that <em>captures, responds and converts</em>'},
     lead:{es:'Sitios y sistemas web construidos a la medida. No vendemos plantillas: diseñamos y conectamos tu web con lo que tu negocio necesita para vender.',en:'Custom-built websites and web systems. We don’t sell templates: we design and connect your site to whatever your business needs to sell.'},
     drives:{es:'Tipo y complejidad del proyecto',en:'Project type and complexity'},
@@ -53,8 +56,8 @@ const S = [
   { key:'crm', faqWhat:{es:'implementar un CRM',en:'implementing a CRM'}, num:'02',
     name:{es:'CRM',en:'CRM'},
     title:'Implementación de CRM con automatización e IA | Lazy Company',
-    desc:'Implementamos, personalizamos, automatizamos y conectamos tu CRM: pipeline, seguimiento automático, WhatsApp e IA. Niveles y rangos de inversión en COP.',
-    ogdesc:'Implementación de CRM con automatizaciones, WhatsApp e IA. Explora niveles y rangos de inversión.',
+    desc:'Implementamos, personalizamos, automatizamos y conectamos tu CRM: pipeline, seguimiento automático, WhatsApp e IA. Niveles a la medida y cotización por WhatsApp.',
+    ogdesc:'Implementación de CRM con automatizaciones, WhatsApp e IA. Explora los niveles y cotiza el tuyo.',
     h1:{es:'Un CRM <em>implementado, automatizado y conectado</em>',en:'A CRM that is <em>implemented, automated and connected</em>'},
     lead:{es:'No somos un software CRM: implementamos, personalizamos, automatizamos y conectamos el CRM de tu operación comercial con el resto de tus herramientas.',en:'We’re not CRM software: we implement, customize, automate and connect the CRM behind your sales operation with the rest of your tools.'},
     drives:{es:'Nivel de implementación, automatización e IA',en:'Implementation level, automation and AI'},
@@ -62,17 +65,17 @@ const S = [
   { key:'agentes', faqWhat:{es:'un agente de IA para WhatsApp',en:'an AI agent for WhatsApp'}, num:'03',
     name:{es:'Agentes Automatizados',en:'Automated Agents'},
     title:'Agentes de IA para WhatsApp y web | Lazy Company',
-    desc:'Agentes de IA que atienden, califican y agendan por WhatsApp, Instagram y web, 24/7. Tres planes (Esencial, Automatizado e Integrado) con implementación y operación mensual en COP.',
+    desc:'Agentes de IA que atienden, califican y agendan por WhatsApp, Instagram y web, 24/7. Tres planes (Esencial, Automatizado e Integrado) con implementación y operación mensual, cotizados a la medida.',
     ogdesc:'Agentes de IA para WhatsApp, Instagram y web. Tres planes con implementación y operación mensual.',
     h1:{es:'Agentes de IA que <em>atienden, califican y agendan</em>',en:'AI agents that <em>answer, qualify and schedule</em>'},
     lead:{es:'Agentes de IA entrenados con tu información que atienden, califican y agendan por WhatsApp o web, las 24 horas. Separamos siempre lo que pagas una vez (implementación) de lo que pagas cada mes (operación).',en:'AI agents trained on your information that answer, qualify and schedule via WhatsApp or web, 24/7. We always separate what you pay once (implementation) from what you pay monthly (operation).'},
-    drives:{es:'Implementación + conversaciones mensuales',en:'Implementation + monthly conversations'},
+    drives:{es:'Conversaciones al mes, canales e integraciones',en:'Monthly conversations, channels and integrations'},
     sdesc:'Agentes de inteligencia artificial para WhatsApp y web que atienden, califican leads y agendan, con implementación única y operación mensual.' },
   { key:'conversion', faqWhat:{es:'un sistema de conversión de ventas',en:'a sales conversion system'}, num:'04',
     name:{es:'Conversión de Ventas',en:'Sales Conversion'},
     title:'Sistemas de conversión de ventas con IA | Lazy Company',
-    desc:'Sistemas que capturan, califican, siguen y convierten leads automáticamente: CRM, WhatsApp, agentes de IA y automatización del funnel. Rangos de inversión en COP.',
-    ogdesc:'Capturamos, calificamos, seguimos y convertimos leads automáticamente. Explora niveles y rangos.',
+    desc:'Sistemas que capturan, califican, siguen y convierten leads automáticamente: CRM, WhatsApp, agentes de IA y automatización del funnel. Cotización a la medida.',
+    ogdesc:'Capturamos, calificamos, seguimos y convertimos leads automáticamente. Explora los niveles y cotiza el tuyo.',
     h1:{es:'Sistemas que <em>convierten leads</em> automáticamente',en:'Systems that <em>convert leads</em> automatically'},
     lead:{es:'Construimos sistemas que capturan, califican, siguen y convierten leads automáticamente.',en:'We build systems that capture, qualify, follow up and convert leads automatically.'},
     drives:{es:'Complejidad del funnel y de las automatizaciones',en:'Funnel and automation complexity'},
@@ -80,8 +83,8 @@ const S = [
   { key:'agendamiento', faqWhat:{es:'un sistema de agendamiento automático',en:'an automated scheduling system'}, num:'05',
     name:{es:'Agendamiento',en:'Scheduling'},
     title:'Sistemas de agendamiento automático con IA | Lazy Company',
-    desc:'Citas que se agendan, confirman, recuerdan y reprograman solas, conectadas a tu CRM y WhatsApp, con agentes de IA opcionales. Rangos de inversión en COP.',
-    ogdesc:'Citas que se agendan, confirman y reprograman solas. Explora niveles y rangos de inversión.',
+    desc:'Citas que se agendan, confirman, recuerdan y reprograman solas, conectadas a tu CRM y WhatsApp, con agentes de IA opcionales. Cotización a la medida.',
+    ogdesc:'Citas que se agendan, confirman y reprograman solas. Explora los niveles y cotiza el tuyo.',
     h1:{es:'Citas que se <em>agendan solas</em>',en:'Appointments that <em>book themselves</em>'},
     lead:{es:'Sistemas de citas que se agendan, confirman, recuerdan y reprograman solos, conectados a tu CRM y a tus canales.',en:'Appointment systems that book, confirm, remind and reschedule on their own, connected to your CRM and channels.'},
     drives:{es:'Complejidad del sistema y cantidad de integraciones',en:'System complexity and number of integrations'},
@@ -89,8 +92,8 @@ const S = [
   { key:'procesos', faqWhat:{es:'automatizar procesos internos',en:'automating internal processes'}, num:'06',
     name:{es:'Procesos Internos',en:'Internal Processes'},
     title:'Automatización de procesos internos con IA | Lazy Company',
-    desc:'Automatizamos las tareas y procesos que hoy consumen horas de tu equipo: integraciones entre herramientas, APIs, documentos e IA. Rangos de inversión en COP.',
-    ogdesc:'Automatizamos las tareas y procesos que hoy consumen horas de tu equipo. Explora niveles y rangos.',
+    desc:'Automatizamos las tareas y procesos que hoy consumen horas de tu equipo: integraciones entre herramientas, APIs, documentos e IA. Cotización a la medida.',
+    ogdesc:'Automatizamos las tareas y procesos que hoy consumen horas de tu equipo. Explora los niveles y cotiza el tuyo.',
     h1:{es:'Automatizamos lo que hoy <em>consume horas de tu equipo</em>',en:'We automate what today <em>consumes your team’s hours</em>'},
     lead:{es:'Automatizamos las tareas y procesos que hoy consumen horas de tu equipo.',en:'We automate the tasks and processes that today consume your team’s hours.'},
     drives:{es:'Complejidad del proceso y cantidad de sistemas conectados',en:'Process complexity and number of connected systems'},
@@ -98,8 +101,8 @@ const S = [
   { key:'apps', faqWhat:{es:'desarrollar una app',en:'developing an app'}, num:'07',
     name:{es:'Apps',en:'Apps'},
     title:'Desarrollo de apps: web app, PWA y app nativa iOS/Android | Lazy Company',
-    desc:'Web apps, PWA y apps nativas para iOS y Android: tres tipos de aplicación con implementación y mantenimiento en COP. Elige el que tu negocio necesita.',
-    ogdesc:'Web app simple, PWA o app nativa iOS/Android. Explora los tres tipos de aplicación y sus valores de referencia.',
+    desc:'Web apps, PWA y apps nativas para iOS y Android: tres tipos de aplicación cotizadas a la medida. Elige el que tu negocio necesita.',
+    ogdesc:'Web app simple, PWA o app nativa iOS/Android. Explora los tres tipos de aplicación y cotiza la tuya.',
     h1:{es:'Tu negocio en el <em>celular de tus clientes</em>',en:'Your business on <em>your customers’ phones</em>'},
     lead:{es:'Desde una web app simple hasta una app nativa en las tiendas: construimos el tipo de aplicación que tu negocio necesita para estar en el celular de tus clientes.',en:'From a simple web app to a native app in the stores: we build the type of application your business needs to be on your customers’ phones.'},
     drives:{es:'Tipo de aplicación y plataformas',en:'Application type and platforms'},
@@ -135,8 +138,8 @@ const CALC = `
 <section class="wrap calc" id="calcula-tu-plan">
   <div class="calc-head">
     <span class="label" style="text-align:left;" data-es="Herramienta" data-en="Tool">Herramienta</span>
-    <h2 data-es="Calcula <em>tu plan</em>" data-en="Calculate <em>your plan</em>">Calcula <em>tu plan</em></h2>
-    <p data-es="Elige el volumen de conversaciones y el modelo de IA para estimar tu implementación y tu mensualidad. Complementa los tres planes de arriba." data-en="Choose your conversation volume and AI model to estimate your implementation and monthly fee. It complements the three plans above.">Elige el volumen de conversaciones y el modelo de IA para estimar tu implementación y tu mensualidad. Complementa los tres planes de arriba.</p>
+    <h2 data-es="Arma <em>tu plan</em>" data-en="Build <em>your plan</em>">Arma <em>tu plan</em></h2>
+    <p data-es="Elige el volumen de conversaciones y el modelo de IA, y cotízalo por WhatsApp. Complementa los tres planes de arriba." data-en="Choose your conversation volume and AI model, and get a quote on WhatsApp. It complements the three plans above.">Elige el volumen de conversaciones y el modelo de IA, y cotízalo por WhatsApp. Complementa los tres planes de arriba.</p>
   </div>
   <div id="agent-calc"></div>
 </section>
@@ -173,7 +176,7 @@ const COMPARE = `
       <dl>
         <dt data-es="Qué es" data-en="What it is">Qué es</dt><dd data-es="Una app real publicada en App Store y/o Google Play, con acceso a funciones nativas del dispositivo." data-en="A real app published on the App Store and/or Google Play, with access to native device features.">Una app real publicada en App Store y/o Google Play, con acceso a funciones nativas del dispositivo.</dd>
         <dt data-es="Para qué sirve" data-en="What it’s for">Para qué sirve</dt><dd data-es="Ofrecer la mejor experiencia posible y tener presencia en las tiendas oficiales." data-en="Offering the best possible experience and having a presence in the official stores.">Ofrecer la mejor experiencia posible y tener presencia en las tiendas oficiales.</dd>
-        <dt data-es="Diferencia clave" data-en="Key difference">Diferencia clave</dt><dd class="key" data-es="Máximo rendimiento y presencia en tiendas, pero es la más costosa y la más lenta de aprobar." data-en="Maximum performance and store presence, but it is the most expensive and the slowest to get approved.">Máximo rendimiento y presencia en tiendas, pero es la más costosa y la más lenta de aprobar.</dd>
+        <dt data-es="Diferencia clave" data-en="Key difference">Diferencia clave</dt><dd class="key" data-es="Máximo rendimiento y presencia en tiendas, pero es la que más inversión requiere y la más lenta de aprobar." data-en="Maximum performance and store presence, but it requires the largest investment and is the slowest to get approved.">Máximo rendimiento y presencia en tiendas, pero es la que más inversión requiere y la más lenta de aprobar.</dd>
       </dl>
     </article>
   </div>
@@ -185,7 +188,7 @@ const tierName = (v, l) => v.name[l] + (v.sub ? ` (${v.sub[l]})` : '');
 const sentence = x => /[.!?]$/.test(x) ? x : x + '.';
 const lower1 = x => x.charAt(0).toLowerCase() + x.slice(1);
 
-// Preguntas frecuentes de cada servicio: solo datos que ya estan publicados (precios, features, notas).
+// Preguntas frecuentes de cada servicio: solo datos que ya estan publicados (features, notas). Sin montos.
 function faqs(s){
   const out = [];
   const add = (q, a) => out.push({q, a});
@@ -196,15 +199,15 @@ function faqs(s){
     : f[l]).join('; ');
 
   add({es:`¿Cuánto cuesta ${s.faqWhat.es} con Lazy Company?`, en:`How much does ${s.faqWhat.en} cost with Lazy Company?`},
-      {es:`Hay ${vs.length} niveles con valores de referencia en pesos colombianos. ` + vs.map(v => `${tierName(v,'es')}: ${view(s.key,'es').describe(v,'es')}`).join('. ') + '. ' + C.NOTE_RANGE.es,
-       en:`There are ${vs.length} levels with reference prices (approximate USD; billed in Colombian pesos). ` + vs.map(v => `${tierName(v,'en')}: ${view(s.key,'en').describe(v,'en')}`).join('. ') + '. ' + C.NOTE_RANGE.en});
+      {es:`Hay ${vs.length} niveles y cada uno se cotiza a la medida. ` + vs.map(v => `${tierName(v,'es')}: ${view(s.key,'es').describe(v,'es')}`).join('. ') + '. ' + C.NOTE_RANGE.es + ' Toca «Cotizar» en el nivel que te interese y te enviamos la propuesta por WhatsApp.',
+       en:`There are ${vs.length} levels and each one is quoted to measure. ` + vs.map(v => `${tierName(v,'en')}: ${view(s.key,'en').describe(v,'en')}`).join('. ') + '. ' + C.NOTE_RANGE.en + ' Tap “Get a quote” on the level you want and we’ll send you the proposal on WhatsApp.'});
   add({es:`¿Qué incluye el nivel ${tierName(rec,'es')}?`, en:`What does the ${tierName(rec,'en')} level include?`},
       {es:sentence(`${sentence(rec.tag.es)} Detalle: ${listOf(rec,'es')}`), en:sentence(`${sentence(rec.tag.en)} Details: ${listOf(rec,'en')}`)});
   if(rec.excl) add({es:`¿Qué no incluye el nivel ${tierName(rec,'es')}?`, en:`What is not included in the ${tierName(rec,'en')} level?`},
       {es:sentence(rec.excl.map(x => x.es).join('; ')), en:sentence(rec.excl.map(x => x.en).join('; '))});
   add({es:'¿Hay costos adicionales?', en:'Are there additional costs?'},
       {es:(cat.extraNote ? cat.extraNote.es + ' ' : '') + C.NOTE_GENERAL.es, en:(cat.extraNote ? cat.extraNote.en + ' ' : '') + C.NOTE_GENERAL.en});
-  add({es:'¿De qué depende el precio final?', en:'What does the final price depend on?'},
+  add({es:'¿De qué depende el precio?', en:'What does the price depend on?'},
       {es:`Principalmente de: ${lower1(s.drives.es)}. ${C.NOTE_RANGE.es}`, en:`Mainly on: ${lower1(s.drives.en)}. ${C.NOTE_RANGE.en}`});
   return out;
 }
@@ -264,7 +267,7 @@ ${JSON.stringify(o.ld, null, 2)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../brand.css?v=5">
-<link rel="stylesheet" href="../service-page.css?v=10">${(o.css || []).map(h => `\n<link rel="stylesheet" href="${h}">`).join('')}
+<link rel="stylesheet" href="../service-page.css?v=11">${(o.css || []).map(h => `\n<link rel="stylesheet" href="${h}">`).join('')}
 </head>
 `;
 const navHTML = active => { const wa = WA_GENERAL; return `<nav>
@@ -339,10 +342,6 @@ function page(s){
   const name = s.name.es;
   const cat = C.SERVICES[s.key], V = view(s.key, 'es'), sel = V.recIndex;
   const list = faqs(s);
-  // precio de implementacion de cada nivel: valor fijo, "desde" o rango
-  const priceOf = p => p.exact ? {price:String(p.min)}
-    : {priceSpecification:{'@type':'PriceSpecification', priceCurrency:'COP', minPrice:String(p.min), ...(p.max ? {maxPrice:String(p.max)} : {})}};
-  const lows = cat.variants.map(v => v.impl.min), highs = cat.variants.map(v => v.impl.max || v.impl.min);
   const ld = {
     '@context':'https://schema.org',
     '@graph':[
@@ -351,11 +350,10 @@ function page(s){
         name: `${name} · Lazy Company`, serviceType: name, description: s.sdesc, url,
         provider:{'@type':'Organization', name:'Lazy Company', url:SITE, logo:`${SITE}/logo.png`},
         areaServed:'CO',
-        offers:{'@type':'AggregateOffer', priceCurrency:'COP', lowPrice:String(Math.min(...lows)), highPrice:String(Math.max(...highs)), offerCount:cat.variants.length},
         hasOfferCatalog:{
           '@type':'OfferCatalog', name:`Niveles de ${name}`,
           itemListElement: cat.variants.map(v => ({
-            '@type':'Offer', name:`${name} · ${tierName(v,'es')}`, priceCurrency:'COP', ...priceOf(v.impl),
+            '@type':'Offer', name:`${name} · ${tierName(v,'es')}`,
             description: V.describe(v,'es'), url:`${url}#var-grid`
           }))
         }
@@ -380,14 +378,13 @@ ${navHTML('servicios')}<div class="wrap crumb">
   <span class="label" data-es="Servicio" data-en="Service">Servicio</span>
   <h1 ${bi(s.h1)}>${s.h1.es}</h1>
   <p class="lead" ${bi(s.lead)}>${s.lead.es}</p>
-  <div class="drives"><span data-es="Lo que define el precio" data-en="What drives the price">Lo que define el precio</span><em style="font-style:normal;" ${bi(s.drives)}>${s.drives.es}</em></div>
+  <div class="drives"><span data-es="Lo que define la cotización" data-en="What drives the quote">Lo que define la cotización</span><em style="font-style:normal;" ${bi(s.drives)}>${s.drives.es}</em></div>
 </header>
 ${s.key==='agentes' ? EXPLAINER : (s.key==='apps' ? COMPARE : '')}
 <main class="wrap build">
   <span class="chips-label" ${bi(chipsLabel)}>${chipsLabel.es}</span>
   <div class="chips" id="chips" role="group">${V.chipsHTML(sel)}</div>
   <h2 class="build-h" data-es="¿Qué podemos construir?" data-en="What can we build?">¿Qué podemos construir?</h2>
-  <p id="fx-note" class="fx-note" hidden></p>
   <div class="var-grid" id="var-grid" data-n="${cat.variants.length}">${V.gridHTML(sel)}</div>
 ${cat.tierNote ? `  <p id="tier-note" class="tier-note">${V.tierNoteHTML()}</p>\n` : ''}  <div class="notes" id="notes">${V.notesHTML()}</div>
 </main>
@@ -408,9 +405,9 @@ ${FOOTER}<div class="quote-bar" id="quote-bar" aria-live="polite">${V.barHTML(se
 
 ${CHAT}<script src="../lang.js?v=2"></script>
 <script src="../site.js?v=2"></script>
-<script src="../servicios.js?v=8"></script>
-<script src="../service-page.js?v=7"></script>
-${s.key==='agentes' ? '<script src="../agent-calculator.js?v=3"></script>' : ''}
+<script src="../servicios.js?v=9"></script>
+<script src="../service-page.js?v=8"></script>
+${s.key==='agentes' ? '<script src="../agent-calculator.js?v=4"></script>' : ''}
 </body>
 </html>
 `;
@@ -429,10 +426,7 @@ fs.writeFileSync(path.join(ROOT,'servicios','index.html'),
 `);
 
 // ==== LAZY COMMERCE (lazy-commerce/index.html) — producto estrella, contenido en scripts/commerce.js ====
-// Solo COP (tambien en ingles). Los bloques destacados de index.html y servicios.html son a mano (buscar "lc-from").
-const copES = n => '$' + n.toLocaleString('es-CO');
-const copEN = n => '$' + n.toLocaleString('en-US');
-const lcFrom = () => Math.min(...LC.plans.map(p => p.monthly));
+// Sin precios. Los bloques destacados de index.html y servicios.html son a mano (buscar "lc-from").
 const LC_ICONS = {
   agent: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M7.5 10.2h2l1.5-3.2 2 6.4 1.5-3.2h2"/>',
   photo: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 15l-5-5-9 9"/>',
@@ -488,7 +482,7 @@ const LC_DEMO_JS = `<script>
 </script>`;
 const LC_STRIP_D = {es:'El sistema completo para vender por WhatsApp, Instagram y Web: agente de ventas con IA, reconocimiento de fotos, catálogo, stock y CRM en un solo paquete.',
                     en:'The complete system to sell on WhatsApp, Instagram and web: AI sales agent, photo recognition, catalog, stock and CRM in one package.'};
-const lcFromText = () => ({es:`Planes desde <b>${copES(lcFrom())}</b> COP/mes`, en:`Plans from <b>COP ${copEN(lcFrom())}</b>/month`});
+const lcFromText = () => ({es:'Planes a la medida de tu tienda: <b>cotízalo</b>', en:'Plans tailored to your store: <b>get a quote</b>'});
 const lcStrip = () => {
   const p = lcFromText();
   return `
@@ -511,20 +505,20 @@ function lcPlanCard(p){
     ...(p.extra || []),
     {es:'Todo el sistema base (CRM + agente omnicanal)', en:'Full base system (CRM + omnichannel agent)'}
   ];
-  const impl = {es:`<b>Implementación única</b> ${copES(p.impl)} COP`, en:`<b>One-time setup</b> COP ${copEN(p.impl)}`};
+  const impl = {es:'Implementación única + mensualidad', en:'One-time setup + monthly fee'};
   return `    <article class="var-card lc-plan${p.rec ? ' on' : ''}">
       <div class="var-top"><h3>${p.name}</h3>${p.rec ? '<span class="badge rec" data-es="Recomendado" data-en="Recommended">Recomendado</span>' : ''}</div>
       <div class="var-desc"><p class="var-tag" ${bi(p.tag)}>${p.tag.es}</p></div>
       <div class="price-wrap">
-        <span class="price-label" data-es="Mensualidad" data-en="Monthly fee">Mensualidad</span>
-        <div class="price-box"><div class="price"><span class="pn" ${bi({es:copES(p.monthly), en:copEN(p.monthly)})}>${copES(p.monthly)}</span><span class="cop" data-es="COP / mes" data-en="COP / month">COP / mes</span></div></div>
+        <span class="price-label" data-es="Precio" data-en="Price">Precio</span>
+        <div class="price-box"><div class="price"><span class="pn" data-es="A la medida" data-en="Tailored">A la medida</span></div></div>
         <p class="maint-line" ${bi(impl)}>${impl.es}</p>
       </div>
       <span class="inc-label" data-es="Incluye" data-en="Includes">Incluye</span>
       <ul class="feat grow">
 ${items.map(i => `        <li ${bi(i)}>${i.es}</li>`).join('\n')}
       </ul>
-      <a class="btn-card" href="${attr(LC.waPlan(p.name))}" target="_blank" rel="noopener" data-es="Quiero este plan" data-en="I want this plan">Quiero este plan</a>
+      <a class="btn-card" href="${attr(LC.waPlan(p.name))}" target="_blank" rel="noopener" data-es="Cotizar →" data-en="Get a quote →">Cotizar →</a>
     </article>`;
 }
 
@@ -547,8 +541,7 @@ function commercePage(){
         areaServed:'CO',
         audience:{'@type':'BusinessAudience', audienceType:'Tiendas de ropa, calzado, accesorios y negocios que venden producto por catálogo'},
         offers: LC.plans.map(p => ({'@type':'Offer', name:'Lazy Commerce ' + p.name, url: url + '#planes',
-          description: p.tag.es + ' Hasta ' + p.conv.toLocaleString('es-CO') + ' conversaciones al mes. Implementación única ' + copES(p.impl) + ' COP.',
-          priceSpecification:{'@type':'UnitPriceSpecification', price:p.monthly, priceCurrency:'COP', unitText:'MONTH'}}))
+          description: p.tag.es + ' Hasta ' + p.conv.toLocaleString('es-CO') + ' conversaciones al mes. Precio a la medida: implementación única + mensualidad.'}))
       },
       {'@type':'FAQPage', mainEntity: faq.map(f => ({'@type':'Question', name:f.q.es, acceptedAnswer:{'@type':'Answer', text:f.a.es}}))},
       {'@type':'BreadcrumbList', itemListElement:[
@@ -559,12 +552,12 @@ function commercePage(){
   };
   const btns = `<div class="sx-actions">
     <a class="sx-btn" href="${attr(LC.waDemo)}" target="_blank" rel="noopener" data-es="Quiero ver una demo" data-en="See a demo">Quiero ver una demo</a>
-    <a class="sx-btn ghost" href="#planes" data-es="Ver planes" data-en="See plans">Ver planes</a>
+    <a class="sx-btn ghost" href="${attr(LC.waQuote)}" target="_blank" rel="noopener" data-es="Cotizar" data-en="Get a quote">Cotizar</a>
   </div>`;
   const from = lcFromText();
   const htmlEscLite = x => x; // los textos de commerce.js son de confianza (pueden llevar <em>)
 
-  return `${headHTML({title:LC.title.es, titleEn:LC.title.en, desc:LC.desc.es, ogdesc:LC.desc.es, url, ld, css:['../commerce.css?v=5']})}<body class="sector-page lc-page">
+  return `${headHTML({title:LC.title.es, titleEn:LC.title.en, desc:LC.desc.es, ogdesc:LC.desc.es, url, ld, css:['../commerce.css?v=6']})}<body class="sector-page lc-page">
 
 ${navHTML('commerce')}<header class="lc-hero">
   <div class="wrap lc-hero-grid">
@@ -660,20 +653,14 @@ fs.mkdirSync(path.join(ROOT,'lazy-commerce'),{recursive:true});
 fs.writeFileSync(path.join(ROOT,'lazy-commerce','index.html'), commercePage());
 
 // ==== PAGINAS POR SECTOR (sectores/*.html) ====
-// Precios "desde" = implementacion del primer nivel de cada servicio en servicios.js.
+// Sin precios: cada servicio enlaza a su pagina, donde se cotiza por nivel.
 const svcName = k => S.find(o => o.key === k).name;
-const fromPrice = (k, l) => {
-  const v0 = C.SERVICES[k].variants[0], V = view(k, l);
-  return V.rangeTextIn({min:v0.impl.min, from:true}, l) + ' ' + (l === 'en' ? 'USD' : 'COP');
-};
 
 function sectorFaqs(x){
   const out = [];
   out.push({q:x.costQ, a:{
-    es:'Depende de qué automatices primero. Como referencia, el nivel de entrada de cada servicio es: ' +
-       x.services.map(sv => `${svcName(sv.key).es}: ${view(sv.key,'es').describe(C.SERVICES[sv.key].variants[0],'es')}`).join('. ') + '. ' + C.NOTE_RANGE.es,
-    en:'It depends on what you automate first. As a reference, the entry level of each service is (approximate USD; billed in Colombian pesos): ' +
-       x.services.map(sv => `${svcName(sv.key).en}: ${view(sv.key,'en').describe(C.SERVICES[sv.key].variants[0],'en')}`).join('. ') + '. ' + C.NOTE_RANGE.en
+    es:'Depende de qué automatices primero. ' + C.NOTE_RANGE.es + ' Haz el diagnóstico gratuito o escríbenos por WhatsApp y te enviamos una cotización para tu negocio.',
+    en:'It depends on what you automate first. ' + C.NOTE_RANGE.en + ' Take the free diagnosis or message us on WhatsApp and we’ll send you a quote for your business.'
   }});
   x.faq.forEach(f => out.push(f));
   // canales: salen de las features de cada nivel de Agentes
@@ -704,8 +691,7 @@ function sectorPage(x){
         audience:{'@type':'BusinessAudience', audienceType:x.audience},
         hasOfferCatalog:{
           '@type':'OfferCatalog', name:`Servicios para ${x.name.es.toLowerCase()}`,
-          itemListElement: x.services.map(sv => ({'@type':'Offer', itemOffered:{'@type':'Service', name:svcName(sv.key).es, url:`${SITE}/servicios/${sv.key}.html`},
-            priceSpecification:{'@type':'PriceSpecification', priceCurrency:'COP', minPrice:String(C.SERVICES[sv.key].variants[0].impl.min)}}))
+          itemListElement: x.services.map(sv => ({'@type':'Offer', itemOffered:{'@type':'Service', name:svcName(sv.key).es, url:`${SITE}/servicios/${sv.key}.html`}}))
         }
       },
       {'@type':'FAQPage', mainEntity: list.map(f => ({'@type':'Question', name:f.q.es, acceptedAnswer:{'@type':'Answer', text:f.a.es}}))},
@@ -761,8 +747,7 @@ ${x.services.map((sv, i) => `    <a class="sx-svc" href="../servicios/${sv.key}.
       <span class="sx-n">0${i + 1}</span>
       <span class="sx-svc-name" ${bi(svcName(sv.key))}>${svcName(sv.key).es}</span>
       <p ${bi(sv.d)}>${sv.d.es}</p>
-      <span class="sx-price" ${bi({es:`<b>${fromPrice(sv.key,'es')}</b>implementación`, en:`<b>${fromPrice(sv.key,'en')}</b>implementation`})}><b>${fromPrice(sv.key,'es')}</b>implementación</span>
-      <span class="sx-more" data-es="Ver niveles y precios →" data-en="See levels and prices →">Ver niveles y precios →</span>
+      <span class="sx-more" data-es="Ver niveles y cotizar →" data-en="See levels and get a quote →">Ver niveles y cotizar →</span>
     </a>`).join('\n')}
   </div>
 </section>
@@ -785,7 +770,7 @@ ${faqSection(list)}
 ${FOOTER}
 ${CHAT}<script src="../lang.js?v=2"></script>
 <script src="../site.js?v=2"></script>
-<script src="../service-page.js?v=7"></script>
+<script src="../service-page.js?v=8"></script>
 </body>
 </html>
 `;
@@ -805,19 +790,19 @@ fs.writeFileSync(path.join(ROOT,'sectores','index.html'),
 // llms.txt: resumen del sitio para asistentes de IA (formato llmstxt.org). Precios desde servicios.js.
 const LLMS = `# Lazy Company
 
-> Lazy Company es una empresa colombiana que construye sistemas de IA, agentes de IA para WhatsApp e Instagram, automatizaciones, CRM, páginas web y apps para negocios. Atiende en español e inglés. Todos los precios están en pesos colombianos (COP) y son valores de referencia: el precio final depende del alcance.
+> Lazy Company es una empresa colombiana que construye sistemas de IA, agentes de IA para WhatsApp e Instagram, automatizaciones, CRM, páginas web y apps para negocios. Atiende en español e inglés. No publica precios: cada solución se cotiza a la medida por WhatsApp (https://wa.me/573014112090).
 
 Cada servicio tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. Los costos de plataformas externas (por ejemplo Meta/WhatsApp, licencias o tiendas de apps) pueden cobrarse por separado.
 
 ## Producto estrella
 
-- [Lazy Commerce](${SITE}/lazy-commerce/): ${LC.desc.es} Para tiendas de ropa, calzado, accesorios y negocios que venden producto por catálogo. Planes (mensualidad + implementación única, en COP): ${LC.plans.map(p => `${p.name}: ${copES(p.monthly)} COP/mes + ${copES(p.impl)} COP, hasta ${p.conv.toLocaleString('es-CO')} conversaciones al mes`).join('; ')}.
+- [Lazy Commerce](${SITE}/lazy-commerce/): ${LC.desc.es} Para tiendas de ropa, calzado, accesorios y negocios que venden producto por catálogo. Planes (implementación única + mensualidad, cotizados a la medida): ${LC.plans.map(p => `${p.name}: hasta ${p.conv.toLocaleString('es-CO')} conversaciones al mes`).join('; ')}.
 
 ## Servicios
 
 ${S.map(s => {
   const vs = C.SERVICES[s.key].variants, V = view(s.key, 'es');
-  return `- [${s.name.es}](${SITE}/servicios/${s.key}.html): ${s.sdesc} Precios de referencia: ` + vs.map(v => `${tierName(v,'es')}: ${V.describe(v,'es')}`).join('; ') + '.';
+  return `- [${s.name.es}](${SITE}/servicios/${s.key}.html): ${s.sdesc} Niveles (cotización a la medida): ` + vs.map(v => `${tierName(v,'es')}: ${V.describe(v,'es')}`).join('; ') + '.';
 }).join('\n')}
 
 ## Por tipo de negocio
@@ -827,7 +812,7 @@ ${SECTORES.map(x => `- [${x.name.es}](${SITE}/sectores/${x.key}.html): ${x.desc}
 ## Herramientas
 
 - [Diagnóstico gratuito](${SITE}/diagnostico.html): 7 preguntas que estiman el potencial de automatización de un negocio (0 a 100) y recomiendan 3 servicios.
-- [Calculadora de agentes de IA](${SITE}/servicios/agentes.html#calcula-tu-plan): estima implementación y mensualidad según conversaciones al mes y el modelo de IA.
+- [Arma tu plan de agente de IA](${SITE}/servicios/agentes.html#calcula-tu-plan): elige conversaciones al mes y modelo de IA, y cotízalo por WhatsApp.
 
 ## Empresa
 
@@ -853,27 +838,26 @@ const strip = x => String(x).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 const featList = (vs, i, l) => vs[i].features.map(f => f === C.PREV
   ? (l === 'en' ? `everything in ${vs[i-1].name.en}` : `todo lo del nivel ${vs[i-1].name.es}`) : f[l]).join('; ');
 const tierLine = (k, v, i, vs) => {
-  const es = view(k,'es').describe(v,'es'), en = view(k,'en').describe(v,'en');
+  const es = view(k,'es').describe(v,'es');
   let t = `- ${tierName(v,'es')} (EN: ${tierName(v,'en')})${v.rec ? ' — RECOMENDADO' : ''}\n` +
-          `  Precio: ${es}\n  Aprox. en USD (solo referencia, se factura en COP): ${en}\n` +
+          `  Forma de cobro: ${es} (precio a la medida, se cotiza por WhatsApp)\n` +
           `  ${/^Incluye/.test(v.tag.es) ? 'Resumen' : 'Para quién'}: ${v.tag.es}\n  Incluye: ${featList(vs, i, 'es')}.`;
   if(v.excl) t += `\n  No incluye: ${v.excl.map(x => x.es).join('; ')}.`;
-  if(v.implFor) t += `\n  El precio de implementación es para: ${v.implFor.es}.`;
   if(v.note) t += `\n  Nota: ${v.note.es}`;
   return t;
 };
 const svcBlock = s => {
   const cat = C.SERVICES[s.key], vs = cat.variants;
   let t = `### ${s.name.es} (EN: ${s.name.en})\n${SITE}/servicios/${s.key}.html\n\n` +
-          `${s.sdesc} ${strip(s.lead.es)}\nLo que define el precio: ${s.drives.es}.\n\nNiveles:\n` +
+          `${s.sdesc} ${strip(s.lead.es)}\nLo que define la cotización: ${s.drives.es}.\n\nNiveles:\n` +
           vs.map((v, i) => tierLine(s.key, v, i, vs)).join('\n') + '\n';
   const notes = [cat.extraNote && cat.extraNote.es, cat.tierNote && strip(cat.tierNote.es), C.NOTE_GENERAL.es, C.NOTE_RANGE.es].filter(Boolean);
   t += `\nNotas: ${notes.join(' ')}\n`;
   if(cat.calc){
     t += `\nQué es una conversación: una interacción iniciada por un usuario con el agente dentro de una ventana de 24 horas por canal; los mensajes consecutivos del mismo usuario en esa ventana cuentan como una sola conversación (definición comercial, puede diferir de la medición de WhatsApp/Meta). Si se supera el cupo, se evalúa con el cliente una ampliación del plan antes de generar cargos adicionales.\n` +
-         `Calculadora (${SITE}/servicios/agentes.html#calcula-tu-plan): estima implementación y mensualidad entre ${cat.calc.min} y ${cat.calc.max.toLocaleString('es-CO')} conversaciones al mes. Modelos de IA: ` +
+         `Arma tu plan (${SITE}/servicios/agentes.html#calcula-tu-plan): la persona elige entre ${cat.calc.min} y ${cat.calc.max.toLocaleString('es-CO')} conversaciones al mes y el modelo de IA, y lo cotiza por WhatsApp. Modelos de IA: ` +
          cat.calc.models.map(m => `${m.name.es} (${m.label.es}): ${m.desc.es}`).join(' ') +
-         ` Los precios de los niveles están calculados con Haiku; con Sonnet 5 el valor sube y se ve en la calculadora. Por encima de ${cat.calc.highVolume.toLocaleString('es-CO')} conversaciones al mes el valor se confirma con el equipo.\n`;
+         ` Los niveles funcionan con Haiku; Sonnet 5 es una mejora que se cotiza aparte.\n`;
   }
   return t;
 };
@@ -882,13 +866,13 @@ const sectorBlock = x => {
   return `### ${x.name.es} (EN: ${x.name.en})\n${SITE}/sectores/${x.key}.html\n\n${strip(x.lead.es)}\n\n` +
     `Problemas que resolvemos:\n${x.pains.map(p => `- ${strip(p.t.es)}: ${strip(p.d.es)}`).join('\n')}\n\n` +
     `Un día con el sistema:\n${x.day.map(d => `- ${strip(d.when.es)}: ${strip(d.what.es)}`).join('\n')}\n${strip(x.dayNote.es)}\n\n` +
-    `Servicios que recomendamos:\n${x.services.map(sv => `- ${svcName(sv.key).es}: ${strip(sv.d.es)} ${fromPrice(sv.key,'es')} de implementación.`).join('\n')}\n` +
+    `Servicios que recomendamos:\n${x.services.map(sv => `- ${svcName(sv.key).es}: ${strip(sv.d.es)}`).join('\n')}\n` +
     (f.length ? `\nPreguntas frecuentes:\n${f.map(q => `- ${strip(q.q.es)} ${strip(q.a.es)}`).join('\n')}\n` : '');
 };
 // Bloque de Lazy Commerce para llms-full.txt (base de conocimiento de Sofia). Datos desde scripts/commerce.js.
 const lcBlock = () => {
   const plan = p => `- ${p.name}${p.rec ? ' — RECOMENDADO' : ''}\n` +
-    `  Precio: ${copES(p.monthly)} COP/mes + implementación única ${copES(p.impl)} COP. Se publica solo en COP (también en inglés: COP ${copEN(p.monthly)}/month).\n` +
+    `  Forma de cobro: implementación única + mensualidad (precio a la medida, se cotiza por WhatsApp).\n` +
     `  Para quién: ${p.tag.es}\n` +
     `  Incluye: hasta ${p.conv.toLocaleString('es-CO')} conversaciones al mes; ${p.integ} ${p.integ === 1 ? 'integración personalizada incluida' : 'integraciones personalizadas incluidas'}; ` +
     (p.extra || []).map(x => x.es.toLowerCase() + '; ').join('') + 'todo el sistema base (CRM + agente omnicanal).';
@@ -900,7 +884,7 @@ const lcBlock = () => {
     `Planes:\n${LC.plans.map(plan).join('\n')}\n\n` +
     `Notas: ${LC.plansNote.es} ${LC.metaNote.es} No hay permanencia: la mensualidad se cancela con 15 días de aviso.\n\n` +
     `Preguntas frecuentes:\n${LC.faq.map(q => `- ${q.q.es} ${q.a.es}`).join('\n')}\n\n` +
-    `Cómo pedirlo: una demo o un plan por WhatsApp (https://wa.me/573014112090).\n`;
+    `Cómo pedirlo: una demo o una cotización por WhatsApp (https://wa.me/573014112090).\n`;
 };
 const LLMS_FULL = `# Lazy Company — información completa
 
@@ -920,11 +904,12 @@ const LLMS_FULL = `# Lazy Company — información completa
 - Soporte: las incidencias se atienden por WhatsApp; si el error fue nuestro, lo arreglamos sin costo adicional.
 - Datos: se manejan con los estándares de seguridad de cada plataforma que integramos. Nunca vendemos ni compartimos información con terceros. Política: ${SITE}/privacidad.html
 - Tiempos de implementación: dependen del alcance y de las integraciones; el equipo entrega un cronograma claro al iniciar.
+- Precios: NO se publican. Cada solución y cada plan se cotiza a la medida por WhatsApp (https://wa.me/573014112090). No dar, estimar ni inventar montos, rangos ni valores "desde".
 - Formas de pago, medios de pago, descuentos y promociones: no están publicados; el equipo los confirma por WhatsApp (https://wa.me/573014112090). No afirmar ni negar ninguno (por ejemplo, si se acepta tarjeta).
 
-## Cómo leer los precios
+## Cómo se cobra
 
-Lazy Commerce tiene sus propios planes (Starter, Growth —el recomendado— y Pro), publicados solo en COP. Cada uno de los 7 servicios tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). Los precios están en pesos colombianos (COP) y son valores de referencia; el precio final depende del alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. Los valores en USD son aproximados (tasa de referencia ${C.USD_COP_RATE.toLocaleString('es-CO')} COP por USD) y la facturación es en COP. ${C.NOTE_GENERAL.es}
+Lazy Commerce tiene sus propios planes (Starter, Growth —el recomendado— y Pro). Cada uno de los 7 servicios tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). No se publican precios: todo se cotiza a la medida por WhatsApp, según el alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. ${C.NOTE_GENERAL.es}
 
 ## Producto estrella: Lazy Commerce
 
@@ -938,7 +923,7 @@ ${SECTORES.map(sectorBlock).join('\n')}
 ## Herramientas
 
 - Diagnóstico gratuito (${SITE}/diagnostico.html): 7 preguntas, toma un minuto; estima el potencial de automatización del negocio (0 a 100) y recomienda 3 servicios para empezar.
-- Calculadora de agentes de IA (${SITE}/servicios/agentes.html#calcula-tu-plan).
+- Arma tu plan de agente de IA (${SITE}/servicios/agentes.html#calcula-tu-plan): eliges volumen y modelo y lo cotizas por WhatsApp.
 
 ## Páginas
 

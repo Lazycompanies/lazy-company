@@ -1,12 +1,12 @@
 /* Lazy Commerce — producto estrella. FUENTE UNICA de sus planes y textos.
    Lo usa scripts/gen-pages.js para generar lazy-commerce/index.html, el bloque de llms.txt / llms-full.txt
    (base de conocimiento de Sofia) y la tarjeta destacada de sectores/tiendas-de-ropa.html.
-   Los bloques destacados de index.html y servicios.html estan escritos a mano: si cambia el precio
-   "desde" (plan Starter), actualizarlos tambien (buscar "lc-from" en esos dos archivos).
+   Los bloques destacados de index.html y servicios.html estan escritos a mano (buscar "lc-from").
 
    Reglas (decision de Marcos, dic-2026):
-   - Producto aparte de "Agentes Automatizados": sus precios (servicios.js) NO se tocan.
-   - Solo precios en COP, tambien en ingles (sin aproximado en USD).
+   - Producto aparte de "Agentes Automatizados".
+   - SIN PRECIOS en el sitio (2026-12-09): cada plan tiene un boton "Cotizar" por WhatsApp.
+     Los montos internos viven fuera del repo, en Desktop/Lazy company/precios-internos/.
    - Sin metricas ni promesas sin verificar (nada de "mas elegido", "garantizado" sin un tiempo definido, etc.). */
 function b(es, en){ return {es, en}; }
 
@@ -25,7 +25,8 @@ module.exports = {
   lead: b('Cada mensaje sin responder a tiempo es una venta perdida. Cada cliente que preguntó y nunca volvió a escribir, también. Lazy Commerce es el sistema que recupera ese dinero: un agente de ventas con inteligencia artificial que atiende tus conversaciones de WhatsApp, Instagram y Web las 24 horas, y un CRM completo donde todo queda organizado.',
           'Every message left unanswered is a lost sale. So is every customer who asked and never wrote back. Lazy Commerce is the system that wins that money back: an AI sales agent that handles your WhatsApp, Instagram and web conversations 24/7, plus a complete CRM where everything stays organized.'),
   waDemo: wa('Hola, quiero ver una demo de Lazy Commerce'),
-  waPlan: plan => wa(`Hola, me interesa el plan ${plan} de Lazy Commerce`),
+  waPlan: plan => wa(`Hola, quiero cotizar el plan ${plan} de Lazy Commerce`),
+  waQuote: wa('Hola, quiero cotizar Lazy Commerce para mi tienda'),
 
   features: [
     {icon:'agent', t: b('Agente de ventas con IA', 'AI sales agent'),
@@ -66,13 +67,13 @@ module.exports = {
   base: [b('Agente de ventas con IA por WhatsApp, Instagram y Web','AI sales agent on WhatsApp, Instagram and web'), b('Reconocimiento de fotos','Photo recognition'),
          b('Catálogo','Catalog'), b('Stock','Stock'), b('Inbox unificado','Unified inbox'), b('Ventas','Sales'), b('Clientes','Customers'), b('Analítica','Analytics')],
 
-  // monthly / impl en COP; conv = conversaciones al mes incluidas; integ = integraciones personalizadas incluidas
+  // conv = conversaciones al mes incluidas; integ = integraciones personalizadas incluidas (sin montos)
   plans: [
-    {name:'Starter', monthly:800000, impl:1500000, conv:500, integ:1,
+    {name:'Starter', conv:500, integ:1,
      tag: b('Para empezar a vender sin perder ni una conversación.', 'Start selling without losing a single conversation.')},
-    {name:'Growth', rec:true, monthly:1800000, impl:3500000, conv:2000, integ:2,
+    {name:'Growth', rec:true, conv:2000, integ:2,
      tag: b('Para tiendas que ya venden fuerte y necesitan que nada se les escape.', 'For stores already selling hard that can’t afford to miss anything.')},
-    {name:'Pro', monthly:2800000, impl:5000000, conv:5000, integ:3,
+    {name:'Pro', conv:5000, integ:3,
      extra: [b('Soporte prioritario', 'Priority support')],
      tag: b('Para operaciones grandes que no pueden fallar.', 'For large operations that can’t fail.')}
   ],
@@ -99,7 +100,10 @@ module.exports = {
           'Connecting Lazy Commerce to another tool your business uses: your payment gateway, your carrier, your calendar or another one. Each plan includes a number of integrations; those that require custom development are quoted separately.')},
     {q: b('¿Hay permanencia?', 'Is there a minimum term?'),
      a: b('No. La mensualidad se cancela con 15 días de aviso. La implementación es un pago único.',
-          'No. The monthly fee can be cancelled with 15 days’ notice. Implementation is a one-time payment.')}
+          'No. The monthly fee can be cancelled with 15 days’ notice. Implementation is a one-time payment.')},
+    {q: b('¿Cuánto cuesta?', 'How much does it cost?'),
+     a: b('Cada plan se cotiza según tu tienda: tu catálogo, tus canales y las integraciones que necesites. Se paga una implementación única y una mensualidad. Toca «Cotizar» y te enviamos la propuesta por WhatsApp.',
+          'Each plan is quoted around your store: your catalog, your channels and the integrations you need. There is a one-time implementation and a monthly fee. Tap “Get a quote” and we’ll send you the proposal on WhatsApp.')}
   ],
 
   // Tarjeta destacada en sectores/<key>.html

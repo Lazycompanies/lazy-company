@@ -52,37 +52,19 @@
           "@type": "Offer",
           "name": "Lazy Commerce Starter",
           "url": "https://lazycompanies.com/lazy-commerce/#planes",
-          "description": "Para empezar a vender sin perder ni una conversación. Hasta 500 conversaciones al mes. Implementación única $1.500.000 COP.",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 800000,
-            "priceCurrency": "COP",
-            "unitText": "MONTH"
-          }
+          "description": "Para empezar a vender sin perder ni una conversación. Hasta 500 conversaciones al mes. Precio a la medida: implementación única + mensualidad."
         },
         {
           "@type": "Offer",
           "name": "Lazy Commerce Growth",
           "url": "https://lazycompanies.com/lazy-commerce/#planes",
-          "description": "Para tiendas que ya venden fuerte y necesitan que nada se les escape. Hasta 2.000 conversaciones al mes. Implementación única $3.500.000 COP.",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 1800000,
-            "priceCurrency": "COP",
-            "unitText": "MONTH"
-          }
+          "description": "Para tiendas que ya venden fuerte y necesitan que nada se les escape. Hasta 2.000 conversaciones al mes. Precio a la medida: implementación única + mensualidad."
         },
         {
           "@type": "Offer",
           "name": "Lazy Commerce Pro",
           "url": "https://lazycompanies.com/lazy-commerce/#planes",
-          "description": "Para operaciones grandes que no pueden fallar. Hasta 5.000 conversaciones al mes. Implementación única $5.000.000 COP.",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 2800000,
-            "priceCurrency": "COP",
-            "unitText": "MONTH"
-          }
+          "description": "Para operaciones grandes que no pueden fallar. Hasta 5.000 conversaciones al mes. Precio a la medida: implementación única + mensualidad."
         }
       ]
     },
@@ -136,6 +118,14 @@
             "@type": "Answer",
             "text": "No. La mensualidad se cancela con 15 días de aviso. La implementación es un pago único."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada plan se cotiza según tu tienda: tu catálogo, tus canales y las integraciones que necesites. Se paga una implementación única y una mensualidad. Toca «Cotizar» y te enviamos la propuesta por WhatsApp."
+          }
         }
       ]
     },
@@ -164,8 +154,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../brand.css?v=5">
-<link rel="stylesheet" href="../service-page.css?v=10">
-<link rel="stylesheet" href="../commerce.css?v=5">
+<link rel="stylesheet" href="../service-page.css?v=11">
+<link rel="stylesheet" href="../commerce.css?v=6">
 </head>
 <body class="sector-page lc-page">
 
@@ -200,9 +190,9 @@
       <p class="lead" data-es="Cada mensaje sin responder a tiempo es una venta perdida. Cada cliente que preguntó y nunca volvió a escribir, también. Lazy Commerce es el sistema que recupera ese dinero: un agente de ventas con inteligencia artificial que atiende tus conversaciones de WhatsApp, Instagram y Web las 24 horas, y un CRM completo donde todo queda organizado." data-en="Every message left unanswered is a lost sale. So is every customer who asked and never wrote back. Lazy Commerce is the system that wins that money back: an AI sales agent that handles your WhatsApp, Instagram and web conversations 24/7, plus a complete CRM where everything stays organized.">Cada mensaje sin responder a tiempo es una venta perdida. Cada cliente que preguntó y nunca volvió a escribir, también. Lazy Commerce es el sistema que recupera ese dinero: un agente de ventas con inteligencia artificial que atiende tus conversaciones de WhatsApp, Instagram y Web las 24 horas, y un CRM completo donde todo queda organizado.</p>
       <div class="sx-actions">
     <a class="sx-btn" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Quiero ver una demo" data-en="See a demo">Quiero ver una demo</a>
-    <a class="sx-btn ghost" href="#planes" data-es="Ver planes" data-en="See plans">Ver planes</a>
+    <a class="sx-btn ghost" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20cotizar%20Lazy%20Commerce%20para%20mi%20tienda" target="_blank" rel="noopener" data-es="Cotizar" data-en="Get a quote">Cotizar</a>
   </div>
-      <p class="lc-from" data-es="Planes desde <b>$800.000</b> COP/mes" data-en="Plans from <b>COP $800,000</b>/month">Planes desde <b>$800.000</b> COP/mes</p>
+      <p class="lc-from" data-es="Planes a la medida de tu tienda: <b>cotízalo</b>" data-en="Plans tailored to your store: <b>get a quote</b>">Planes a la medida de tu tienda: <b>cotízalo</b></p>
     </div>
     <figure class="lc-demo" data-lc-demo>
     <div class="lc-phone">
@@ -316,9 +306,9 @@
       <div class="var-top"><h3>Starter</h3></div>
       <div class="var-desc"><p class="var-tag" data-es="Para empezar a vender sin perder ni una conversación." data-en="Start selling without losing a single conversation.">Para empezar a vender sin perder ni una conversación.</p></div>
       <div class="price-wrap">
-        <span class="price-label" data-es="Mensualidad" data-en="Monthly fee">Mensualidad</span>
-        <div class="price-box"><div class="price"><span class="pn" data-es="$800.000" data-en="$800,000">$800.000</span><span class="cop" data-es="COP / mes" data-en="COP / month">COP / mes</span></div></div>
-        <p class="maint-line" data-es="<b>Implementación única</b> $1.500.000 COP" data-en="<b>One-time setup</b> COP $1,500,000"><b>Implementación única</b> $1.500.000 COP</p>
+        <span class="price-label" data-es="Precio" data-en="Price">Precio</span>
+        <div class="price-box"><div class="price"><span class="pn" data-es="A la medida" data-en="Tailored">A la medida</span></div></div>
+        <p class="maint-line" data-es="Implementación única + mensualidad" data-en="One-time setup + monthly fee">Implementación única + mensualidad</p>
       </div>
       <span class="inc-label" data-es="Incluye" data-en="Includes">Incluye</span>
       <ul class="feat grow">
@@ -326,15 +316,15 @@
         <li data-es="1 integración personalizada incluida" data-en="1 custom integration included">1 integración personalizada incluida</li>
         <li data-es="Todo el sistema base (CRM + agente omnicanal)" data-en="Full base system (CRM + omnichannel agent)">Todo el sistema base (CRM + agente omnicanal)</li>
       </ul>
-      <a class="btn-card" href="https://wa.me/573014112090?text=Hola%2C%20me%20interesa%20el%20plan%20Starter%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Quiero este plan" data-en="I want this plan">Quiero este plan</a>
+      <a class="btn-card" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Starter%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Cotizar →" data-en="Get a quote →">Cotizar →</a>
     </article>
     <article class="var-card lc-plan on">
       <div class="var-top"><h3>Growth</h3><span class="badge rec" data-es="Recomendado" data-en="Recommended">Recomendado</span></div>
       <div class="var-desc"><p class="var-tag" data-es="Para tiendas que ya venden fuerte y necesitan que nada se les escape." data-en="For stores already selling hard that can’t afford to miss anything.">Para tiendas que ya venden fuerte y necesitan que nada se les escape.</p></div>
       <div class="price-wrap">
-        <span class="price-label" data-es="Mensualidad" data-en="Monthly fee">Mensualidad</span>
-        <div class="price-box"><div class="price"><span class="pn" data-es="$1.800.000" data-en="$1,800,000">$1.800.000</span><span class="cop" data-es="COP / mes" data-en="COP / month">COP / mes</span></div></div>
-        <p class="maint-line" data-es="<b>Implementación única</b> $3.500.000 COP" data-en="<b>One-time setup</b> COP $3,500,000"><b>Implementación única</b> $3.500.000 COP</p>
+        <span class="price-label" data-es="Precio" data-en="Price">Precio</span>
+        <div class="price-box"><div class="price"><span class="pn" data-es="A la medida" data-en="Tailored">A la medida</span></div></div>
+        <p class="maint-line" data-es="Implementación única + mensualidad" data-en="One-time setup + monthly fee">Implementación única + mensualidad</p>
       </div>
       <span class="inc-label" data-es="Incluye" data-en="Includes">Incluye</span>
       <ul class="feat grow">
@@ -342,15 +332,15 @@
         <li data-es="2 integraciones personalizadas incluidas" data-en="2 custom integrations included">2 integraciones personalizadas incluidas</li>
         <li data-es="Todo el sistema base (CRM + agente omnicanal)" data-en="Full base system (CRM + omnichannel agent)">Todo el sistema base (CRM + agente omnicanal)</li>
       </ul>
-      <a class="btn-card" href="https://wa.me/573014112090?text=Hola%2C%20me%20interesa%20el%20plan%20Growth%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Quiero este plan" data-en="I want this plan">Quiero este plan</a>
+      <a class="btn-card" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Growth%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Cotizar →" data-en="Get a quote →">Cotizar →</a>
     </article>
     <article class="var-card lc-plan">
       <div class="var-top"><h3>Pro</h3></div>
       <div class="var-desc"><p class="var-tag" data-es="Para operaciones grandes que no pueden fallar." data-en="For large operations that can’t fail.">Para operaciones grandes que no pueden fallar.</p></div>
       <div class="price-wrap">
-        <span class="price-label" data-es="Mensualidad" data-en="Monthly fee">Mensualidad</span>
-        <div class="price-box"><div class="price"><span class="pn" data-es="$2.800.000" data-en="$2,800,000">$2.800.000</span><span class="cop" data-es="COP / mes" data-en="COP / month">COP / mes</span></div></div>
-        <p class="maint-line" data-es="<b>Implementación única</b> $5.000.000 COP" data-en="<b>One-time setup</b> COP $5,000,000"><b>Implementación única</b> $5.000.000 COP</p>
+        <span class="price-label" data-es="Precio" data-en="Price">Precio</span>
+        <div class="price-box"><div class="price"><span class="pn" data-es="A la medida" data-en="Tailored">A la medida</span></div></div>
+        <p class="maint-line" data-es="Implementación única + mensualidad" data-en="One-time setup + monthly fee">Implementación única + mensualidad</p>
       </div>
       <span class="inc-label" data-es="Incluye" data-en="Includes">Incluye</span>
       <ul class="feat grow">
@@ -359,7 +349,7 @@
         <li data-es="Soporte prioritario" data-en="Priority support">Soporte prioritario</li>
         <li data-es="Todo el sistema base (CRM + agente omnicanal)" data-en="Full base system (CRM + omnichannel agent)">Todo el sistema base (CRM + agente omnicanal)</li>
       </ul>
-      <a class="btn-card" href="https://wa.me/573014112090?text=Hola%2C%20me%20interesa%20el%20plan%20Pro%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Quiero este plan" data-en="I want this plan">Quiero este plan</a>
+      <a class="btn-card" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Pro%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Cotizar →" data-en="Get a quote →">Cotizar →</a>
     </article>
   </div>
   <div class="notes">
@@ -395,6 +385,10 @@
       <summary data-es="¿Hay permanencia?" data-en="Is there a minimum term?">¿Hay permanencia?</summary>
       <p data-es="No. La mensualidad se cancela con 15 días de aviso. La implementación es un pago único." data-en="No. The monthly fee can be cancelled with 15 days’ notice. Implementation is a one-time payment.">No. La mensualidad se cancela con 15 días de aviso. La implementación es un pago único.</p>
     </details>
+    <details class="svc-faq-item">
+      <summary data-es="¿Cuánto cuesta?" data-en="How much does it cost?">¿Cuánto cuesta?</summary>
+      <p data-es="Cada plan se cotiza según tu tienda: tu catálogo, tus canales y las integraciones que necesites. Se paga una implementación única y una mensualidad. Toca «Cotizar» y te enviamos la propuesta por WhatsApp." data-en="Each plan is quoted around your store: your catalog, your channels and the integrations you need. There is a one-time implementation and a monthly fee. Tap “Get a quote” and we’ll send you the proposal on WhatsApp.">Cada plan se cotiza según tu tienda: tu catálogo, tus canales y las integraciones que necesites. Se paga una implementación única y una mensualidad. Toca «Cotizar» y te enviamos la propuesta por WhatsApp.</p>
+    </details>
   </div>
 </section>
 
@@ -403,7 +397,7 @@
   <p data-es="Te mostramos Lazy Commerce funcionando con productos como los tuyos." data-en="We’ll show you Lazy Commerce working with products like yours.">Te mostramos Lazy Commerce funcionando con productos como los tuyos.</p>
   <div class="sx-actions">
     <a class="sx-btn" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Quiero ver una demo" data-en="See a demo">Quiero ver una demo</a>
-    <a class="sx-btn ghost" href="#planes" data-es="Ver planes" data-en="See plans">Ver planes</a>
+    <a class="sx-btn ghost" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20cotizar%20Lazy%20Commerce%20para%20mi%20tienda" target="_blank" rel="noopener" data-es="Cotizar" data-en="Get a quote">Cotizar</a>
   </div>
 </section>
 </main>
