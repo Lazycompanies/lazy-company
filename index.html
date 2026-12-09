@@ -64,6 +64,7 @@
         "@type": "OfferCatalog",
         "name": "Servicios de Lazy Company",
         "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lazy Commerce", "url": "https://lazycompanies.com/lazy-commerce/" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web", "url": "https://lazycompanies.com/servicios/web.html" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM", "url": "https://lazycompanies.com/servicios/crm.html" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Agentes Automatizados", "url": "https://lazycompanies.com/servicios/agentes.html" } },
@@ -93,6 +94,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="brand.css?v=5">
+<link rel="stylesheet" href="commerce.css?v=5">
 <style>
   
   @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important;}}
@@ -266,6 +268,7 @@
 <nav id="navbar" class="nav--hero">
   <a class="logo" href="index.html" aria-label="Lazy Company"><!-- PENDIENTE LOGO: images/brand/logo-lazy.svg es un vector AUTOTRAZADO desde la referencia aprobada del brand book (provisional). El archivo maestro debe revisarlo/redibujarlo A MANO un diseñador (curvas, ligadura "la", espaciado). Ver brand.css, bloque .logo --><span class="logo-mark" aria-hidden="true"></span></a>
   <ul class="nav-links">
+    <li><a href="lazy-commerce/">Lazy Commerce</a></li>
     <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
     <li><a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a></li>
     <li><a class="nav-cta" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20automatizar%20mi%20negocio" target="_blank" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a></li>
@@ -277,6 +280,7 @@
 
 <div class="mobile-menu" id="mobile-menu">
   <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+  <a href="lazy-commerce/">Lazy Commerce</a>
   <a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
   <a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
   <a class="m-cta" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20automatizar%20mi%20negocio" target="_blank" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a>
@@ -298,6 +302,33 @@
   </div>
   <div class="hero-corner" data-es="Creamos sistemas digitales<br>que atraen, atienden, venden,<br>agendan y hacen seguimiento<br>por tu negocio." data-en="We build digital systems<br>that attract, support, sell,<br>schedule and follow up<br>for your business.">Creamos sistemas digitales<br>que atraen, atienden, venden,<br>agendan y hacen seguimiento<br>por tu negocio.</div>
 </header>
+
+<!-- Lazy Commerce: producto estrella. Precio "desde" = plan Starter de scripts/commerce.js (buscar lc-from).
+     La maqueta (.lc-demo) y su script se copian de lazy-commerce/index.html (la genera scripts/gen-pages.js). -->
+<section class="lc-home" aria-labelledby="lc-home-h">
+  <div class="lc-home-grid">
+    <div>
+      <span class="lc-kicker" data-es="Producto estrella" data-en="Flagship product">Producto estrella</span>
+      <h2 id="lc-home-h">Lazy Commerce</h2>
+      <p class="lc-tag" data-es="Convierte cada conversación en una <em>venta</em>." data-en="Turn every conversation into a <em>sale</em>.">Convierte cada conversación en una <em>venta</em>.</p>
+      <p class="lc-p" data-es="Un agente de ventas con IA que atiende WhatsApp, Instagram y Web las 24 horas, reconoce tus productos por foto y deja cada pedido en tu CRM. Hecho para tiendas que venden por catálogo." data-en="An AI sales agent that handles WhatsApp, Instagram and web 24/7, recognizes your products from a photo and logs every order in your CRM. Built for stores that sell from a catalog.">Un agente de ventas con IA que atiende WhatsApp, Instagram y Web las 24 horas, reconoce tus productos por foto y deja cada pedido en tu CRM. Hecho para tiendas que venden por catálogo.</p>
+      <ul class="lc-chips"><li>WhatsApp</li><li>Instagram</li><li>Web</li><li>CRM</li><li data-es="Catálogo y stock" data-en="Catalog and stock">Catálogo y stock</li></ul>
+      <div class="lc-home-foot">
+        <p class="lc-from" data-es="Planes desde <b>$800.000</b> COP/mes" data-en="Plans from <b>COP $800,000</b>/month">Planes desde <b>$800.000</b> COP/mes</p>
+        <div class="lc-home-actions">
+          <a class="lc-btn solid" href="lazy-commerce/" data-es="Conocer Lazy Commerce" data-en="Discover Lazy Commerce">Conocer Lazy Commerce</a>
+          <a class="lc-btn line" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lazy%20Commerce" target="_blank" rel="noopener" data-es="Quiero ver una demo &rarr;" data-en="See a demo &rarr;">Quiero ver una demo &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <figure class="lc-video">
+      <video autoplay muted loop playsinline preload="metadata" title="Clic para pausar o reanudar" poster="lazy-commerce-demo.jpg?v=1" aria-label="Recorrido por Lazy Commerce: una clienta manda una foto, el agente reconoce la prenda, revisa el stock, cierra la venta y la deja en el CRM">
+        <source src="lazy-commerce-demo.mp4?v=1" type="video/mp4">
+      </video>
+      <figcaption class="lc-cap" data-es="Recorrido por el CRM de Lazy Commerce con una tienda de ejemplo." data-en="A walkthrough of the Lazy Commerce CRM with a sample store.">Recorrido por el CRM de Lazy Commerce con una tienda de ejemplo.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section class="grid-section">
   <div class="grid-head">
@@ -439,6 +470,7 @@
     </div>
     <div class="footer-links">
       <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="lazy-commerce/">Lazy Commerce</a>
       <a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
       <a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
       <a href="https://wa.me/573014112090" target="_blank" rel="noopener" data-es="Contacto" data-en="Contact">Contacto</a>
@@ -516,6 +548,14 @@
     if(!isOpen) item.classList.add('open');
   }
 
+</script>
+<script>
+(function(){
+  var v=document.querySelector('.lc-video video'); if(!v) return;
+  var manual=false; v.addEventListener('click',function(){ manual=!v.paused; if(v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); });
+  if(!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(manual) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); },{threshold:.25}).observe(v);
+})();
 </script>
 </body>
 </html>

@@ -339,3 +339,15 @@ body{overflow-x:clip; background:var(--crema); color:var(--carbon); font-family:
   .sx-actions{flex-direction:column; align-items:stretch;}
 }
 @media (prefers-reduced-motion:reduce){ .sx-svc, .sx-btn{transition:none;} .sx-svc:hover{transform:none;} }
+
+/* ---- tarjeta destacada de Lazy Commerce en sectores (scripts/commerce.js -> sectors) ---- */
+.lc-strip-wrap{padding-top:10px; padding-bottom:20px;}
+.lc-strip{display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"k k k" "n d p"; gap:6px 32px; align-items:center; padding:28px 32px; background:var(--carbon); color:var(--crema); border-radius:14px; transition:transform .3s, box-shadow .3s; box-shadow:0 24px 44px -26px rgba(var(--carbon-rgb),.7);}
+.lc-strip:hover{transform:translateY(-3px);}
+.lc-strip-k{grid-area:k; font-family:var(--font-mono); font-size:10.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--beige);}
+.lc-strip-name{grid-area:n; font-family:var(--font-serif); font-size:clamp(28px,3.4vw,38px); line-height:1.05; color:var(--claro);}
+.lc-strip-d{grid-area:d; font-size:15px; line-height:1.6; color:rgba(var(--crema-rgb),.84); max-width:56ch;}
+.lc-strip-p{grid-area:p; font-size:13px; color:var(--crema); white-space:nowrap; border-bottom:1px solid var(--beige); padding-bottom:3px;}
+.lc-strip-p b{font-family:var(--font-serif); font-weight:500; font-size:18px;}
+@media (max-width:860px){ .lc-strip{grid-template-columns:1fr; grid-template-areas:"k" "n" "d" "p"; gap:10px; padding:26px 22px;} .lc-strip-p{justify-self:start; white-space:normal;} }
+@media (prefers-reduced-motion:reduce){ .lc-strip{transition:none;} .lc-strip:hover{transform:none;} }

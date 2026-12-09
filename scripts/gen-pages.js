@@ -1,6 +1,7 @@
 /*
  * gen-pages.js — genera las 7 paginas de servicio (servicios/*.html) y servicios/index.html (redirect),
- * las paginas por tipo de negocio (sectores/*.html, contenido en scripts/sectores.js) y llms.txt.
+ * las paginas por tipo de negocio (sectores/*.html, contenido en scripts/sectores.js), la pagina del producto
+ * estrella lazy-commerce/index.html (contenido en scripts/commerce.js), llms.txt y llms-full.txt.
  *
  * ADVERTENCIA: SOBRESCRIBE servicios/*.html por completo. Cualquier cambio hecho a mano en esos
  * archivos se pierde al correrlo. Los cambios a las paginas de servicio se hacen AQUI (plantilla,
@@ -27,6 +28,7 @@ require(path.join(__dirname, '..', 'servicios.js'));
 const C = global.window.LazyCatalog;
 const { makeView } = require(path.join(__dirname, '..', 'service-page.js'));
 const SECTORES = require('./sectores.js');
+const LC = require('./commerce.js');   // Lazy Commerce (producto estrella)
 
 const ICONS = {
   web: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
@@ -232,7 +234,7 @@ const headHTML = o => `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>${o.title}</title>
+<title${o.titleEn ? ` data-es="${attr(o.title)}" data-en="${attr(o.titleEn)}"` : ''}>${o.title}</title>
 <meta name="description" content="${attr(o.desc)}">
 <meta name="robots" content="index, follow">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
@@ -262,13 +264,14 @@ ${JSON.stringify(o.ld, null, 2)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../brand.css?v=5">
-<link rel="stylesheet" href="../service-page.css?v=9">
+<link rel="stylesheet" href="../service-page.css?v=10">${(o.css || []).map(h => `\n<link rel="stylesheet" href="${h}">`).join('')}
 </head>
 `;
 const navHTML = active => { const wa = WA_GENERAL; return `<nav>
   <a class="logo" href="../index.html" aria-label="Lazy Company"><!-- PENDIENTE LOGO: images/brand/logo-lazy.svg es un vector AUTOTRAZADO desde la referencia aprobada del brand book (provisional). El archivo maestro debe revisarlo/redibujarlo A MANO un diseñador (curvas, ligadura "la", espaciado). Ver brand.css, bloque .logo --><span class="logo-mark" aria-hidden="true"></span></a>
   <ul class="nav-links">
     <li><a href="../index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+    <li><a${active==='commerce' ? ' class="active"' : ''} href="../lazy-commerce/">Lazy Commerce</a></li>
     <li><a${active==='servicios' ? ' class="active"' : ''} href="../servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
     <li><a href="../nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a></li>
     <li><a class="nav-cta" href="${wa}" target="_blank" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a></li>
@@ -280,6 +283,7 @@ const navHTML = active => { const wa = WA_GENERAL; return `<nav>
 
 <div class="mobile-menu" id="mobile-menu">
   <a href="../index.html" data-es="Inicio" data-en="Home">Inicio</a>
+  <a href="../lazy-commerce/">Lazy Commerce</a>
   <a href="../servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
   <a href="../nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
   <a class="m-cta" href="${wa}" target="_blank" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a>
@@ -294,6 +298,7 @@ const FOOTER = `<footer class="site-footer">
     </div>
     <div class="footer-links">
       <a href="../index.html" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="../lazy-commerce/">Lazy Commerce</a>
       <a href="../servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
       <a href="../nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
       <a href="https://wa.me/573014112090" target="_blank" rel="noopener" data-es="Contacto" data-en="Contact">Contacto</a>
@@ -423,6 +428,237 @@ fs.writeFileSync(path.join(ROOT,'servicios','index.html'),
 <body><a href="../servicios.html">Servicios</a><script>location.replace('../servicios.html');</script></body></html>
 `);
 
+// ==== LAZY COMMERCE (lazy-commerce/index.html) — producto estrella, contenido en scripts/commerce.js ====
+// Solo COP (tambien en ingles). Los bloques destacados de index.html y servicios.html son a mano (buscar "lc-from").
+const copES = n => '$' + n.toLocaleString('es-CO');
+const copEN = n => '$' + n.toLocaleString('en-US');
+const lcFrom = () => Math.min(...LC.plans.map(p => p.monthly));
+const LC_ICONS = {
+  agent: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M7.5 10.2h2l1.5-3.2 2 6.4 1.5-3.2h2"/>',
+  photo: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 15l-5-5-9 9"/>',
+  stock: '<path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/>',
+  inbox: '<path d="M3 13l3-8h12l3 8v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',
+  orders: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5"/><path d="M16 6h5M16 10h5M17 14h4"/>',
+  chart: '<path d="M3 20h18M6.5 20v-6M11.5 20V8M16.5 20V10"/>',
+  plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>'
+};
+// Maqueta de conversacion. Tambien va pegada a mano en index.html: si cambia aqui, copiarla desde lazy-commerce/index.html.
+const LC_PHOTO = '<svg viewBox="0 0 140 150" aria-hidden="true"><rect width="140" height="150" fill="#C9BFAB"/><rect y="100" width="140" height="50" fill="#BCB29D"/><path d="M70 10c-4 0-6 3-6 5.5S70 18 70 22M52 26l18-6 18 6" fill="none" stroke="#55574F" stroke-width="1.6" stroke-linecap="round"/><path d="M58 28l4-3 4 11q4 4 8 0l4-11 4 3-2 26 24 78q-34 9-68 0l24-78z" fill="#F4EFE7" stroke="#8C8470"/><path d="M60 54q10 5 20 0" fill="none" stroke="#8C8470"/><path d="M66 60l-9 70M74 60l9 70M70 59v76" stroke="#DDD4C4" stroke-width="1.3"/></svg>';
+const lcBubble = (cls, o) => '      <div class="lc-b ' + cls + ' lc-step" ' + bi(o) + '>' + o.es + '</div>';
+const LC_TYPING = '      <div class="lc-typing" aria-hidden="true"><i></i><i></i><i></i></div>';
+const lcDemo = () => [
+  '<figure class="lc-demo" data-lc-demo>',
+  '    <div class="lc-phone">',
+  '      <div class="lc-phone-top"><span class="av">A</span><div><b>Tienda Arena</b><span ' + bi({es:'Agente de ventas · en línea', en:'Sales agent · online'}) + '>Agente de ventas · en línea</span></div><span class="lc-chan">WhatsApp</span></div>',
+  '      <div class="lc-thread">',
+  '      <div class="lc-b c photo lc-step">' + LC_PHOTO + '<span ' + bi({es:'¿Lo tienes en M?', en:'Do you have it in M?'}) + '>¿Lo tienes en M?</span></div>',
+  LC_TYPING,
+  lcBubble('a', {es:'¡Sí! Es el <b>Vestido Lino</b> (ref. VL-24). En talla M lo tengo en arena y en negro. ¿Cuál prefieres?', en:'Yes! It’s the <b>Linen Dress</b> (ref. VL-24). In size M I have it in sand and black. Which one do you prefer?'}),
+  lcBubble('c', {es:'Arena', en:'Sand'}),
+  LC_TYPING,
+  lcBubble('a', {es:'Perfecto. Con envío a Medellín te queda en <b>$189.000</b>. ¿Te mando el link de pago?', en:'Perfect. With shipping to Medellín it comes to <b>COP $189,000</b>. Shall I send you the payment link?'}),
+  lcBubble('c', {es:'¡Sí, de una!', en:'Yes, please!'}),
+  '      </div>',
+  '    </div>',
+  '    <div class="lc-order lc-step">',
+  '      <span class="k"><span ' + bi({es:'Pedido nuevo', en:'New order'}) + '>Pedido nuevo</span><em>WhatsApp</em></span>',
+  '      <b ' + bi({es:'Vestido Lino · M · Arena', en:'Linen Dress · M · Sand'}) + '>Vestido Lino · M · Arena</b>',
+  '      <p ' + bi({es:'La clienta y su pedido quedan en el CRM, con todo el historial.', en:'The customer and her order are saved in the CRM, with the full history.'}) + '>La clienta y su pedido quedan en el CRM, con todo el historial.</p>',
+  '      <span class="st" ' + bi({es:'Cerrado por el agente', en:'Closed by the agent'}) + '>Cerrado por el agente</span>',
+  '    </div>',
+  '    <figcaption class="lc-cap" ' + bi({es:'Ejemplo ilustrativo de una conversación con Lazy Commerce.', en:'Illustrative example of a Lazy Commerce conversation.'}) + '>Ejemplo ilustrativo de una conversación con Lazy Commerce.</figcaption>',
+  '  </figure>'
+].join('\n');
+// Script de la maqueta: muestra los pasos en orden al entrar en pantalla (sin JS o con movimiento reducido se ve completa).
+// Tambien va pegado en index.html.
+const LC_DEMO_JS = `<script>
+(function(){
+  var d=document.querySelector('[data-lc-demo]'); if(!d||!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('lc-anim');
+  var kids=[].slice.call(d.querySelectorAll('.lc-step, .lc-typing'));
+  var io=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; io.disconnect();
+    var t=300; kids.forEach(function(k){
+      if(k.classList.contains('lc-typing')){ setTimeout(function(){k.classList.add('on');},t); t+=900; setTimeout(function(){k.classList.remove('on');},t); }
+      else { setTimeout(function(){k.classList.add('in');},t); t+= k.classList.contains('a') ? 1500 : 800; }
+    });
+  },{threshold:.35});
+  io.observe(d);
+})();
+</script>`;
+const LC_STRIP_D = {es:'El sistema completo para vender por WhatsApp, Instagram y Web: agente de ventas con IA, reconocimiento de fotos, catálogo, stock y CRM en un solo paquete.',
+                    en:'The complete system to sell on WhatsApp, Instagram and web: AI sales agent, photo recognition, catalog, stock and CRM in one package.'};
+const lcFromText = () => ({es:`Planes desde <b>${copES(lcFrom())}</b> COP/mes`, en:`Plans from <b>COP ${copEN(lcFrom())}</b>/month`});
+const lcStrip = () => {
+  const p = lcFromText();
+  return `
+<section class="wrap lc-strip-wrap">
+  <a class="lc-strip" href="../lazy-commerce/">
+    <span class="lc-strip-k" ${bi(LC.label)}>${LC.label.es}</span>
+    <span class="lc-strip-name">Lazy Commerce</span>
+    <span class="lc-strip-d" ${bi(LC_STRIP_D)}>${LC_STRIP_D.es}</span>
+    <span class="lc-strip-p" ${bi({es:p.es + ' →', en:p.en + ' →'})}>${p.es} →</span>
+  </a>
+</section>
+`;
+};
+
+function lcPlanCard(p){
+  const items = [
+    {es:'Hasta ' + p.conv.toLocaleString('es-CO') + ' conversaciones al mes', en:'Up to ' + p.conv.toLocaleString('en-US') + ' conversations per month'},
+    {es:p.integ + (p.integ === 1 ? ' integración personalizada incluida' : ' integraciones personalizadas incluidas'),
+     en:p.integ + (p.integ === 1 ? ' custom integration included' : ' custom integrations included')},
+    ...(p.extra || []),
+    {es:'Todo el sistema base (CRM + agente omnicanal)', en:'Full base system (CRM + omnichannel agent)'}
+  ];
+  const impl = {es:`<b>Implementación única</b> ${copES(p.impl)} COP`, en:`<b>One-time setup</b> COP ${copEN(p.impl)}`};
+  return `    <article class="var-card lc-plan${p.rec ? ' on' : ''}">
+      <div class="var-top"><h3>${p.name}</h3>${p.rec ? '<span class="badge rec" data-es="Recomendado" data-en="Recommended">Recomendado</span>' : ''}</div>
+      <div class="var-desc"><p class="var-tag" ${bi(p.tag)}>${p.tag.es}</p></div>
+      <div class="price-wrap">
+        <span class="price-label" data-es="Mensualidad" data-en="Monthly fee">Mensualidad</span>
+        <div class="price-box"><div class="price"><span class="pn" ${bi({es:copES(p.monthly), en:copEN(p.monthly)})}>${copES(p.monthly)}</span><span class="cop" data-es="COP / mes" data-en="COP / month">COP / mes</span></div></div>
+        <p class="maint-line" ${bi(impl)}>${impl.es}</p>
+      </div>
+      <span class="inc-label" data-es="Incluye" data-en="Includes">Incluye</span>
+      <ul class="feat grow">
+${items.map(i => `        <li ${bi(i)}>${i.es}</li>`).join('\n')}
+      </ul>
+      <a class="btn-card" href="${attr(LC.waPlan(p.name))}" target="_blank" rel="noopener" data-es="Quiero este plan" data-en="I want this plan">Quiero este plan</a>
+    </article>`;
+}
+
+const LC_INBOX = [
+  ['WA', 'Laura G.', {es:'Vestido Lino, talla M', en:'Linen Dress, size M'}, 'ok', {es:'Vendido', en:'Sold'}],
+  ['IG', '@camila.r', {es:'Mandó una foto: bolso negro', en:'Sent a photo: black bag'}, '', {es:'Producto encontrado', en:'Product found'}],
+  ['Web', 'Andrés P.', {es:'Retomado: tenis blancos talla 42', en:'Followed up: white sneakers size 42'}, '', {es:'Seguimiento', en:'Follow-up'}],
+  ['WA', 'Daniela M.', {es:'Quiere cambiar la talla de su pedido', en:'Wants to change her order’s size'}, 'hu', {es:'Tu equipo', en:'Your team'}]
+];
+
+function commercePage(){
+  const url = SITE + '/lazy-commerce/';
+  const faq = LC.faq;
+  const ld = {
+    '@context':'https://schema.org',
+    '@graph':[
+      {
+        '@type':'Service', name:'Lazy Commerce', serviceType:'Agente de ventas con IA y CRM para tiendas', description:LC.desc.es, url,
+        provider:{'@type':'Organization', name:'Lazy Company', url:SITE, logo:SITE + '/logo.png'},
+        areaServed:'CO',
+        audience:{'@type':'BusinessAudience', audienceType:'Tiendas de ropa, calzado, accesorios y negocios que venden producto por catálogo'},
+        offers: LC.plans.map(p => ({'@type':'Offer', name:'Lazy Commerce ' + p.name, url: url + '#planes',
+          description: p.tag.es + ' Hasta ' + p.conv.toLocaleString('es-CO') + ' conversaciones al mes. Implementación única ' + copES(p.impl) + ' COP.',
+          priceSpecification:{'@type':'UnitPriceSpecification', price:p.monthly, priceCurrency:'COP', unitText:'MONTH'}}))
+      },
+      {'@type':'FAQPage', mainEntity: faq.map(f => ({'@type':'Question', name:f.q.es, acceptedAnswer:{'@type':'Answer', text:f.a.es}}))},
+      {'@type':'BreadcrumbList', itemListElement:[
+        {'@type':'ListItem', position:1, name:'Inicio', item:SITE + '/'},
+        {'@type':'ListItem', position:2, name:'Lazy Commerce', item:url}
+      ]}
+    ]
+  };
+  const btns = `<div class="sx-actions">
+    <a class="sx-btn" href="${attr(LC.waDemo)}" target="_blank" rel="noopener" data-es="Quiero ver una demo" data-en="See a demo">Quiero ver una demo</a>
+    <a class="sx-btn ghost" href="#planes" data-es="Ver planes" data-en="See plans">Ver planes</a>
+  </div>`;
+  const from = lcFromText();
+  const htmlEscLite = x => x; // los textos de commerce.js son de confianza (pueden llevar <em>)
+
+  return `${headHTML({title:LC.title.es, titleEn:LC.title.en, desc:LC.desc.es, ogdesc:LC.desc.es, url, ld, css:['../commerce.css?v=5']})}<body class="sector-page lc-page">
+
+${navHTML('commerce')}<header class="lc-hero">
+  <div class="wrap lc-hero-grid">
+    <div class="lc-hero-text">
+      <span class="label" ${bi(LC.label)}>${LC.label.es}</span>
+      <h1>Lazy Commerce</h1>
+      <p class="lc-tag" ${bi(LC.tagline)}>${LC.tagline.es}</p>
+      <p class="lead" ${bi(LC.lead)}>${LC.lead.es}</p>
+      ${btns}
+      <p class="lc-from" ${bi(from)}>${from.es}</p>
+    </div>
+    ${lcDemo()}
+  </div>
+</header>
+
+<main>
+<section class="wrap lc-feats">
+  <div class="lc-sec-head">
+    <h2 data-es="Qué <em>incluye</em>" data-en="What’s <em>included</em>">Qué <em>incluye</em></h2>
+  </div>
+  <div class="lc-feat-grid">
+${LC.features.map(x => `    <article class="lc-feat">
+      <svg class="lc-ico" viewBox="0 0 24 24" aria-hidden="true">${LC_ICONS[x.icon]}</svg>
+      <h3 ${bi(x.t)}>${htmlEscLite(x.t.es)}</h3>
+      <p ${bi(x.d)}>${htmlEscLite(x.d.es)}</p>
+    </article>`).join('\n')}
+  </div>
+</section>
+
+<section class="lc-sell">
+  <div class="wrap lc-sell-grid">
+    <div>
+      <h2 ${bi(LC.sell.h)}>${LC.sell.h.es}</h2>
+      <p ${bi(LC.sell.p)}>${LC.sell.p.es}</p>
+      <div class="lc-for"><span data-es="Para quién" data-en="Who it’s for">Para quién</span><p ${bi(LC.who)}>${LC.who.es}</p></div>
+    </div>
+    <figure style="margin:0">
+      <div class="lc-inbox" role="img" aria-label="Inbox unificado de Lazy Commerce (ejemplo)">
+        <div class="lc-inbox-top"><span data-es="Inbox · Hoy" data-en="Inbox · Today">Inbox · Hoy</span><span>WhatsApp · Instagram · Web</span></div>
+        <ul>
+${LC_INBOX.map(r => `          <li><span class="lc-ch">${r[0]}</span><div><div class="nm">${r[1]}</div><div class="ms" ${bi(r[2])}>${r[2].es}</div></div><span class="lc-st${r[3] ? ' ' + r[3] : ''}" ${bi(r[4])}>${r[4].es}</span></li>`).join('\n')}
+        </ul>
+      </div>
+      <figcaption class="lc-cap" data-es="Ejemplo ilustrativo del inbox unificado." data-en="Illustrative example of the unified inbox.">Ejemplo ilustrativo del inbox unificado.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap lc-plans" id="planes">
+  <div class="lc-sec-head">
+    <span class="label" data-es="Planes" data-en="Plans">Planes</span>
+    <h2 ${bi(LC.plansH)}>${LC.plansH.es}</h2>
+    <p ${bi(LC.plansSub)}>${LC.plansSub.es}</p>
+  </div>
+  <ul class="lc-base">
+    <li class="t" data-es="Todo plan incluye" data-en="Every plan includes">Todo plan incluye</li>
+${LC.base.map(x => `    <li ${bi(x)}>${x.es}</li>`).join('\n')}
+  </ul>
+  <div class="var-grid">
+${LC.plans.map(lcPlanCard).join('\n')}
+  </div>
+  <div class="notes">
+    <p ${bi(LC.plansNote)}>${LC.plansNote.es}</p>
+    <p ${bi(LC.metaNote)}>${LC.metaNote.es}</p>
+  </div>
+</section>
+${faqSection(faq)}
+<section class="wrap sx-cta">
+  <h2 data-es="¿Cuántas ventas se te están <em>escapando hoy</em>?" data-en="How many sales are <em>slipping away today</em>?">¿Cuántas ventas se te están <em>escapando hoy</em>?</h2>
+  <p data-es="Te mostramos Lazy Commerce funcionando con productos como los tuyos." data-en="We’ll show you Lazy Commerce working with products like yours.">Te mostramos Lazy Commerce funcionando con productos como los tuyos.</p>
+  ${btns}
+</section>
+</main>
+
+<section class="wrap others">
+  <h2 data-es="También te puede interesar" data-en="You may also like">También te puede interesar</h2>
+  <div class="others-list">
+      <a href="../sectores/tiendas-de-ropa.html" data-es="Tiendas de ropa" data-en="Clothing stores">Tiendas de ropa</a>
+      <a href="../servicios/agentes.html" data-es="Agentes Automatizados" data-en="Automated Agents">Agentes Automatizados</a>
+      <a href="../servicios.html" data-es="Todos los servicios" data-en="All services">Todos los servicios</a>
+  </div>
+</section>
+
+${FOOTER}
+${CHAT}<script src="../lang.js?v=2"></script>
+<script src="../site.js?v=2"></script>
+${LC_DEMO_JS}
+</body>
+</html>
+`;
+}
+fs.mkdirSync(path.join(ROOT,'lazy-commerce'),{recursive:true});
+fs.writeFileSync(path.join(ROOT,'lazy-commerce','index.html'), commercePage());
+
 // ==== PAGINAS POR SECTOR (sectores/*.html) ====
 // Precios "desde" = implementacion del primer nivel de cada servicio en servicios.js.
 const svcName = k => S.find(o => o.key === k).name;
@@ -495,7 +731,7 @@ ${navHTML('')}<div class="wrap crumb">
   <p class="lead" ${bi(x.lead)}>${x.lead.es}</p>
   ${btns}
 </header>
-
+${LC.sectors.includes(x.key) ? lcStrip() : ''}
 <main>
 <section class="wrap sx-pains">
   <h2 ${bi(x.painsTitle)}>${x.painsTitle.es}</h2>
@@ -573,6 +809,10 @@ const LLMS = `# Lazy Company
 
 Cada servicio tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. Los costos de plataformas externas (por ejemplo Meta/WhatsApp, licencias o tiendas de apps) pueden cobrarse por separado.
 
+## Producto estrella
+
+- [Lazy Commerce](${SITE}/lazy-commerce/): ${LC.desc.es} Para tiendas de ropa, calzado, accesorios y negocios que venden producto por catálogo. Planes (mensualidad + implementación única, en COP): ${LC.plans.map(p => `${p.name}: ${copES(p.monthly)} COP/mes + ${copES(p.impl)} COP, hasta ${p.conv.toLocaleString('es-CO')} conversaciones al mes`).join('; ')}.
+
 ## Servicios
 
 ${S.map(s => {
@@ -592,6 +832,7 @@ ${SECTORES.map(x => `- [${x.name.es}](${SITE}/sectores/${x.key}.html): ${x.desc}
 ## Empresa
 
 - [Inicio](${SITE}/): qué hace Lazy Company y preguntas frecuentes.
+- [Lazy Commerce](${SITE}/lazy-commerce/): el producto estrella, con sus planes.
 - [Servicios](${SITE}/servicios.html): los 7 servicios y sus niveles.
 - [Nosotros](${SITE}/nosotros.html): quiénes somos y cómo trabajamos.
 - Contacto: WhatsApp +57 301 411 2090 (https://wa.me/573014112090), correo lazycompanies@gmail.com, Instagram https://www.instagram.com/lazycompany
@@ -644,6 +885,23 @@ const sectorBlock = x => {
     `Servicios que recomendamos:\n${x.services.map(sv => `- ${svcName(sv.key).es}: ${strip(sv.d.es)} ${fromPrice(sv.key,'es')} de implementación.`).join('\n')}\n` +
     (f.length ? `\nPreguntas frecuentes:\n${f.map(q => `- ${strip(q.q.es)} ${strip(q.a.es)}`).join('\n')}\n` : '');
 };
+// Bloque de Lazy Commerce para llms-full.txt (base de conocimiento de Sofia). Datos desde scripts/commerce.js.
+const lcBlock = () => {
+  const plan = p => `- ${p.name}${p.rec ? ' — RECOMENDADO' : ''}\n` +
+    `  Precio: ${copES(p.monthly)} COP/mes + implementación única ${copES(p.impl)} COP. Se publica solo en COP (también en inglés: COP ${copEN(p.monthly)}/month).\n` +
+    `  Para quién: ${p.tag.es}\n` +
+    `  Incluye: hasta ${p.conv.toLocaleString('es-CO')} conversaciones al mes; ${p.integ} ${p.integ === 1 ? 'integración personalizada incluida' : 'integraciones personalizadas incluidas'}; ` +
+    (p.extra || []).map(x => x.es.toLowerCase() + '; ').join('') + 'todo el sistema base (CRM + agente omnicanal).';
+  return `${SITE}/lazy-commerce/\n\n${LC.desc.es} ${strip(LC.lead.es)}\n\n` +
+    `Es un producto aparte de Agentes Automatizados (que es solo el agente, para cualquier tipo de negocio): Lazy Commerce es el paquete completo para vender producto. Si el negocio vende producto por catálogo (ropa, calzado, accesorios u otros productos), Lazy Commerce es la recomendación principal.\n\n` +
+    `Qué incluye:\n${LC.features.map(x => `- ${x.t.es}: ${x.d.es}`).join('\n')}\n\n` +
+    `Para quién: ${LC.who.es}\n\n` +
+    `Todo plan incluye: ${LC.base.map(x => x.es).join(', ')}. ${strip(LC.plansSub.es)}\n\n` +
+    `Planes:\n${LC.plans.map(plan).join('\n')}\n\n` +
+    `Notas: ${LC.plansNote.es} ${LC.metaNote.es} No hay permanencia: la mensualidad se cancela con 15 días de aviso.\n\n` +
+    `Preguntas frecuentes:\n${LC.faq.map(q => `- ${q.q.es} ${q.a.es}`).join('\n')}\n\n` +
+    `Cómo pedirlo: una demo o un plan por WhatsApp (https://wa.me/573014112090).\n`;
+};
 const LLMS_FULL = `# Lazy Company — información completa
 
 > Lazy Company construye sistemas digitales que atraen, atienden, venden, agendan y hacen seguimiento por un negocio: agentes de IA para WhatsApp e Instagram, CRM, agendamiento automático, conversión de ventas, automatización de procesos internos, páginas web y apps. Empresa colombiana, 100 % remota, atiende negocios de cualquier país en español e inglés.
@@ -666,8 +924,11 @@ const LLMS_FULL = `# Lazy Company — información completa
 
 ## Cómo leer los precios
 
-Cada servicio tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). Los precios están en pesos colombianos (COP) y son valores de referencia; el precio final depende del alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. Los valores en USD son aproximados (tasa de referencia ${C.USD_COP_RATE.toLocaleString('es-CO')} COP por USD) y la facturación es en COP. ${C.NOTE_GENERAL.es}
+Lazy Commerce tiene sus propios planes (Starter, Growth —el recomendado— y Pro), publicados solo en COP. Cada uno de los 7 servicios tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). Los precios están en pesos colombianos (COP) y son valores de referencia; el precio final depende del alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. Los valores en USD son aproximados (tasa de referencia ${C.USD_COP_RATE.toLocaleString('es-CO')} COP por USD) y la facturación es en COP. ${C.NOTE_GENERAL.es}
 
+## Producto estrella: Lazy Commerce
+
+${lcBlock()}
 ## Servicios
 
 ${S.map(svcBlock).join('\n')}
@@ -682,6 +943,7 @@ ${SECTORES.map(sectorBlock).join('\n')}
 ## Páginas
 
 - Inicio: ${SITE}/
+- Lazy Commerce: ${SITE}/lazy-commerce/
 - Servicios: ${SITE}/servicios.html
 - Nosotros: ${SITE}/nosotros.html
 `;

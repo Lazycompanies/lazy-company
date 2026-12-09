@@ -25,13 +25,14 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "itemListElement": [
-    {"@type":"Service","position":1,"name":"Web","provider":{"@type":"Organization","name":"Lazy Company"}},
-    {"@type":"Service","position":2,"name":"CRM","provider":{"@type":"Organization","name":"Lazy Company"}},
-    {"@type":"Service","position":3,"name":"Agentes Automatizados","provider":{"@type":"Organization","name":"Lazy Company"}},
-    {"@type":"Service","position":4,"name":"Conversión de Ventas","provider":{"@type":"Organization","name":"Lazy Company"}},
-    {"@type":"Service","position":5,"name":"Agendamiento","provider":{"@type":"Organization","name":"Lazy Company"}},
-    {"@type":"Service","position":6,"name":"Procesos Internos","provider":{"@type":"Organization","name":"Lazy Company"}},
-    {"@type":"Service","position":7,"name":"Apps","provider":{"@type":"Organization","name":"Lazy Company"}}
+    {"@type":"Service","position":1,"name":"Lazy Commerce","url":"https://lazycompanies.com/lazy-commerce/","provider":{"@type":"Organization","name":"Lazy Company"}},
+    {"@type":"Service","position":2,"name":"Web","provider":{"@type":"Organization","name":"Lazy Company"}},
+    {"@type":"Service","position":3,"name":"CRM","provider":{"@type":"Organization","name":"Lazy Company"}},
+    {"@type":"Service","position":4,"name":"Agentes Automatizados","provider":{"@type":"Organization","name":"Lazy Company"}},
+    {"@type":"Service","position":5,"name":"Conversión de Ventas","provider":{"@type":"Organization","name":"Lazy Company"}},
+    {"@type":"Service","position":6,"name":"Agendamiento","provider":{"@type":"Organization","name":"Lazy Company"}},
+    {"@type":"Service","position":7,"name":"Procesos Internos","provider":{"@type":"Organization","name":"Lazy Company"}},
+    {"@type":"Service","position":8,"name":"Apps","provider":{"@type":"Organization","name":"Lazy Company"}}
   ]
 }
 </script>
@@ -114,6 +115,20 @@
   @media (prefers-reduced-motion:reduce){.service-card{transition:none;} .service-card:hover{transform:none;}}
   /* version liviana del vidrio en movil */
   @media (max-width:600px){ .service-card{-webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);} }
+
+  /* ---- Lazy Commerce destacado (precio "desde" = plan Starter de scripts/commerce.js; buscar lc-from) ---- */
+  .lc-feature{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 40px; align-items:end; margin-bottom:28px; padding:38px 40px; background:var(--carbon); color:var(--crema); border-radius:14px; box-shadow:0 28px 50px -28px rgba(var(--carbon-rgb),.75); transition:transform .3s;}
+  .lc-feature:hover{transform:translateY(-4px);}
+  .lc-feature:focus-visible{outline:2px solid var(--oliva); outline-offset:3px;}
+  .lc-feature-k{grid-column:1 / -1; font-family:var(--font-mono); font-size:10.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--beige);}
+  .lc-feature h2{font-family:var(--font-serif); font-weight:400; font-size:clamp(34px,4.4vw,52px); line-height:1; color:var(--claro); margin:6px 0 10px;}
+  .lc-feature p{font-size:15px; line-height:1.65; color:rgba(var(--crema-rgb),.84); max-width:60ch;}
+  .lc-feature-side{display:flex; flex-direction:column; align-items:flex-end; gap:16px; text-align:right;}
+  .lc-from{font-size:13px; color:rgba(var(--crema-rgb),.78); white-space:nowrap;}
+  .lc-from b{display:block; font-family:var(--font-serif); font-weight:500; font-size:26px; color:var(--claro);}
+  .lc-feature .service-cta{color:var(--crema); border-bottom-color:var(--beige);}
+  @media (max-width:760px){ .lc-feature{grid-template-columns:1fr; padding:30px 24px;} .lc-feature-side{align-items:flex-start; text-align:left;} }
+  @media (prefers-reduced-motion:reduce){ .lc-feature{transition:none;} .lc-feature:hover{transform:none;} }
 </style>
 </head>
 <body>
@@ -122,6 +137,7 @@
   <a class="logo" href="index.html" aria-label="Lazy Company"><!-- PENDIENTE LOGO: images/brand/logo-lazy.svg es un vector AUTOTRAZADO desde la referencia aprobada del brand book (provisional). El archivo maestro debe revisarlo/redibujarlo A MANO un diseñador (curvas, ligadura "la", espaciado). Ver brand.css, bloque .logo --><span class="logo-mark" aria-hidden="true"></span></a>
   <ul class="nav-links">
     <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+    <li><a href="lazy-commerce/">Lazy Commerce</a></li>
     <li><a class="active" href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
     <li><a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a></li>
     <li><a class="nav-cta" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20automatizar%20mi%20negocio" target="_blank" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a></li>
@@ -133,6 +149,7 @@
 
 <div class="mobile-menu" id="mobile-menu">
   <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+  <a href="lazy-commerce/">Lazy Commerce</a>
   <a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
   <a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
   <a class="m-cta" href="https://wa.me/573014112090?text=Hola%2C%20quiero%20automatizar%20mi%20negocio" target="_blank" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a>
@@ -145,6 +162,17 @@
 </div>
 
 <div class="group">
+  <a class="lc-feature" href="lazy-commerce/">
+    <span class="lc-feature-k" data-es="Producto estrella" data-en="Flagship product">Producto estrella</span>
+    <div>
+      <h2>Lazy Commerce</h2>
+      <p data-es="Agente de ventas con IA y CRM para tiendas, en un solo paquete: WhatsApp, Instagram y Web 24/7, reconocimiento de fotos, catálogo y stock." data-en="AI sales agent and CRM for stores, in one package: WhatsApp, Instagram and web 24/7, photo recognition, catalog and stock.">Agente de ventas con IA y CRM para tiendas, en un solo paquete: WhatsApp, Instagram y Web 24/7, reconocimiento de fotos, catálogo y stock.</p>
+    </div>
+    <div class="lc-feature-side">
+      <span class="lc-from" data-es="Planes desde <b>$800.000 COP/mes</b>" data-en="Plans from <b>COP $800,000/month</b>">Planes desde <b>$800.000 COP/mes</b></span>
+      <span class="service-cta" data-es="Ver Lazy Commerce →" data-en="See Lazy Commerce →">Ver Lazy Commerce →</span>
+    </div>
+  </a>
   <div class="services-grid">
 
     <a class="service-card" href="servicios/web.html">
@@ -214,6 +242,7 @@
     </div>
     <div class="footer-links">
       <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="lazy-commerce/">Lazy Commerce</a>
       <a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
       <a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
       <a href="https://wa.me/573014112090" target="_blank" rel="noopener" data-es="Contacto" data-en="Contact">Contacto</a>

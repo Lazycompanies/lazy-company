@@ -20,7 +20,54 @@
 
 ## Cómo leer los precios
 
-Cada servicio tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). Los precios están en pesos colombianos (COP) y son valores de referencia; el precio final depende del alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. Los valores en USD son aproximados (tasa de referencia 3.250 COP por USD) y la facturación es en COP. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado.
+Lazy Commerce tiene sus propios planes (Starter, Growth —el recomendado— y Pro), publicados solo en COP. Cada uno de los 7 servicios tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. En Apps cada nivel es un tipo de app distinto (web app simple, PWA, app nativa). Los precios están en pesos colombianos (COP) y son valores de referencia; el precio final depende del alcance. "Implementación" o "inversión" es un pago único; "mensualidad", "operación mensual" o "mantenimiento" es mensual. Los valores en USD son aproximados (tasa de referencia 3.250 COP por USD) y la facturación es en COP. Los costos de plataformas externas, licencias, infraestructura o servicios de terceros pueden cobrarse por separado.
+
+## Producto estrella: Lazy Commerce
+
+https://lazycompanies.com/lazy-commerce/
+
+Atiende WhatsApp, Instagram y Web 24/7 con un agente de ventas con IA, reconocimiento de fotos y CRM completo. Vende más sin contratar más personal. Cada mensaje sin responder a tiempo es una venta perdida. Cada cliente que preguntó y nunca volvió a escribir, también. Lazy Commerce es el sistema que recupera ese dinero: un agente de ventas con inteligencia artificial que atiende tus conversaciones de WhatsApp, Instagram y Web las 24 horas, y un CRM completo donde todo queda organizado.
+
+Es un producto aparte de Agentes Automatizados (que es solo el agente, para cualquier tipo de negocio): Lazy Commerce es el paquete completo para vender producto. Si el negocio vende producto por catálogo (ropa, calzado, accesorios u otros productos), Lazy Commerce es la recomendación principal.
+
+Qué incluye:
+- Agente de ventas con IA: Responde al instante, recomienda productos, confirma talla, color y disponibilidad, y retoma a quien dejó la conversación a medias.
+- Reconocimiento de fotos: Tu cliente manda la foto de lo que vio. El sistema encuentra el producto en tu catálogo.
+- Catálogo y stock: El agente responde con tu catálogo y tu stock reales, no con suposiciones: si no hay, lo dice.
+- Inbox unificado: WhatsApp, Instagram y Web en un solo lugar, con tu equipo entrando cuando haga falta.
+- Ventas y clientes: Cada pedido y cada cliente con su historial completo.
+- Analítica: Ves en tu panel cuántas ventas pasan por el agente, por canal y por producto.
+- Integraciones a tu medida: Pagos, envíos y lo que tu negocio necesite.
+
+Para quién: Hecho para tiendas de ropa, calzado, accesorios y todo negocio que vende producto por catálogo.
+
+Todo plan incluye: Agente de ventas con IA por WhatsApp, Instagram y Web, Reconocimiento de fotos, Catálogo, Stock, Inbox unificado, Ventas, Clientes, Analítica. Los tres planes incluyen el mismo CRM completo y el mismo agente de ventas por WhatsApp, Instagram y Web. Cambia el volumen de conversaciones y la cantidad de integraciones personalizadas.
+
+Planes:
+- Starter
+  Precio: $800.000 COP/mes + implementación única $1.500.000 COP. Se publica solo en COP (también en inglés: COP $800,000/month).
+  Para quién: Para empezar a vender sin perder ni una conversación.
+  Incluye: hasta 500 conversaciones al mes; 1 integración personalizada incluida; todo el sistema base (CRM + agente omnicanal).
+- Growth — RECOMENDADO
+  Precio: $1.800.000 COP/mes + implementación única $3.500.000 COP. Se publica solo en COP (también en inglés: COP $1,800,000/month).
+  Para quién: Para tiendas que ya venden fuerte y necesitan que nada se les escape.
+  Incluye: hasta 2.000 conversaciones al mes; 2 integraciones personalizadas incluidas; todo el sistema base (CRM + agente omnicanal).
+- Pro
+  Precio: $2.800.000 COP/mes + implementación única $5.000.000 COP. Se publica solo en COP (también en inglés: COP $2,800,000/month).
+  Para quién: Para operaciones grandes que no pueden fallar.
+  Incluye: hasta 5.000 conversaciones al mes; 3 integraciones personalizadas incluidas; soporte prioritario; todo el sistema base (CRM + agente omnicanal).
+
+Notas: Las integraciones personalizadas (pasarela de pago, transportadora, calendario, etc.) se definen según tu negocio. Las que requieran desarrollo a medida se cotizan por separado. Los costos de Meta/WhatsApp, cuando apliquen, pueden cobrarse por separado según las tarifas vigentes de Meta. No hay permanencia: la mensualidad se cancela con 15 días de aviso.
+
+Preguntas frecuentes:
+- ¿En qué se diferencia de Agentes Automatizados? Agentes Automatizados es el agente de IA solo, para cualquier tipo de negocio. Lazy Commerce es el sistema completo para vender producto: el agente de ventas más el CRM, el catálogo y el stock, el inbox unificado, el reconocimiento de fotos y la analítica, en un solo paquete.
+- ¿Qué cuenta como una conversación? Una conversación es una interacción iniciada por un cliente dentro de una ventana de atención de 24 horas por canal. Los mensajes seguidos del mismo cliente en esa ventana cuentan como una sola conversación, no como mensajes sueltos.
+- ¿Qué pasa si paso las conversaciones de mi plan? Lo revisamos contigo y evaluamos pasar al plan siguiente antes de generar cualquier cargo adicional.
+- ¿Los costos de WhatsApp están incluidos? Meta cobra algunas conversaciones de WhatsApp según sus tarifas vigentes (por ejemplo, los mensajes que inicia tu negocio fuera de la ventana de 24 horas). Esos costos, cuando apliquen, pueden cobrarse por separado.
+- ¿Qué es una integración personalizada? Conectar Lazy Commerce con otra herramienta de tu negocio: tu pasarela de pago, tu transportadora, tu calendario u otra que uses. Cada plan incluye un número de integraciones; las que requieran desarrollo a medida se cotizan por separado.
+- ¿Hay permanencia? No. La mensualidad se cancela con 15 días de aviso. La implementación es un pago único.
+
+Cómo pedirlo: una demo o un plan por WhatsApp (https://wa.me/573014112090).
 
 ## Servicios
 
@@ -326,5 +373,6 @@ Preguntas frecuentes:
 ## Páginas
 
 - Inicio: https://lazycompanies.com/
+- Lazy Commerce: https://lazycompanies.com/lazy-commerce/
 - Servicios: https://lazycompanies.com/servicios.html
 - Nosotros: https://lazycompanies.com/nosotros.html

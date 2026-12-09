@@ -4,6 +4,10 @@
 
 Cada servicio tiene tres niveles: Esencial, Automatizado (el recomendado) e Integrado. Los costos de plataformas externas (por ejemplo Meta/WhatsApp, licencias o tiendas de apps) pueden cobrarse por separado.
 
+## Producto estrella
+
+- [Lazy Commerce](https://lazycompanies.com/lazy-commerce/): Atiende WhatsApp, Instagram y Web 24/7 con un agente de ventas con IA, reconocimiento de fotos y CRM completo. Vende más sin contratar más personal. Para tiendas de ropa, calzado, accesorios y negocios que venden producto por catálogo. Planes (mensualidad + implementación única, en COP): Starter: $800.000 COP/mes + $1.500.000 COP, hasta 500 conversaciones al mes; Growth: $1.800.000 COP/mes + $3.500.000 COP, hasta 2.000 conversaciones al mes; Pro: $2.800.000 COP/mes + $5.000.000 COP, hasta 5.000 conversaciones al mes.
+
 ## Servicios
 
 - [Web](https://lazycompanies.com/servicios/web.html): Sitios y sistemas web a la medida, con diseño personalizado, CRM, automatizaciones, agendamiento e inteligencia artificial. Precios de referencia: Esencial: inversión $1.500.000 – $2.500.000 COP + mantenimiento opcional $100.000 – $200.000 COP/mes; Automatizado: inversión $3.000.000 – $5.500.000 COP + mantenimiento opcional $250.000 – $450.000 COP/mes; Integrado: inversión desde $6.000.000 COP + mantenimiento opcional desde $500.000 COP/mes.
@@ -29,6 +33,7 @@ Cada servicio tiene tres niveles: Esencial, Automatizado (el recomendado) e Inte
 ## Empresa
 
 - [Inicio](https://lazycompanies.com/): qué hace Lazy Company y preguntas frecuentes.
+- [Lazy Commerce](https://lazycompanies.com/lazy-commerce/): el producto estrella, con sus planes.
 - [Servicios](https://lazycompanies.com/servicios.html): los 7 servicios y sus niveles.
 - [Nosotros](https://lazycompanies.com/nosotros.html): quiénes somos y cómo trabajamos.
 - Contacto: WhatsApp +57 301 411 2090 (https://wa.me/573014112090), correo lazycompanies@gmail.com, Instagram https://www.instagram.com/lazycompany
