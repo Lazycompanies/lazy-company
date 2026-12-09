@@ -450,7 +450,7 @@ const lcDemo = () => [
   lcBubble('a', {es:'¡Sí! Es el <b>Vestido Lino</b> (ref. VL-24). En talla M lo tengo en arena y en negro. ¿Cuál prefieres?', en:'Yes! It’s the <b>Linen Dress</b> (ref. VL-24). In size M I have it in sand and black. Which one do you prefer?'}),
   lcBubble('c', {es:'Arena', en:'Sand'}),
   LC_TYPING,
-  lcBubble('a', {es:'Perfecto. Con envío a Medellín te queda en <b>$189.000</b>. ¿Te mando el link de pago?', en:'Perfect. With shipping to Medellín it comes to <b>COP $189,000</b>. Shall I send you the payment link?'}),
+  lcBubble('a', {es:'Perfecto, te lo separo. Hacemos envío a Medellín: <b>¿te mando el link de pago?</b>', en:'Perfect, I’ll hold it for you. We ship to Medellín: <b>shall I send you the payment link?</b>'}),
   lcBubble('c', {es:'¡Sí, de una!', en:'Yes, please!'}),
   '      </div>',
   '    </div>',
