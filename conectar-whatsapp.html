@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+
+<title>Conecta tu WhatsApp Business | Lazy Company</title>
+<meta name="description" content="Conecta la cuenta de WhatsApp Business de tu negocio a Lazy Company con el registro oficial de Meta.">
+<!-- Página para clientes: se comparte por enlace, no se indexa. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://lazycompanies.com/conectar-whatsapp.html">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css?v=5">
+<style>
+  /* ---- conectar WhatsApp (tecnologia tranquila: lineas finas, sin efectos pesados) ---- */
+  .cw-page{max-width:1120px; margin:0 auto; padding:clamp(40px,7vh,84px) var(--gutter) clamp(72px,10vh,120px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:clamp(32px,6vw,88px); align-items:start;}
+  .cw-eyebrow{font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--carbon-mid); display:inline-flex; align-items:center; gap:9px; margin-bottom:18px;}
+  .cw-eyebrow i{width:6px; height:6px; border-radius:50%; background:#8FAE8A;}
+  .cw-head h1{font-family:var(--font-serif); font-weight:400; font-size:clamp(30px,4vw,48px); line-height:1.12; color:var(--carbon);}
+  .cw-head h1 em{font-style:italic; color:var(--oliva);}
+  .cw-head > p{margin-top:16px; font-size:16px; line-height:1.65; color:var(--carbon-mid); max-width:54ch;}
+
+  .cw-steps{list-style:none; margin:36px 0 0; padding:0; counter-reset:cw; max-width:54ch;}
+  .cw-steps li{counter-increment:cw; position:relative; padding:18px 0 18px 52px; border-top:1px solid rgba(var(--carbon-rgb),.12); font-size:15px; line-height:1.6; color:var(--carbon-mid);}
+  .cw-steps li:last-child{border-bottom:1px solid rgba(var(--carbon-rgb),.12);}
+  .cw-steps li::before{content:counter(cw,decimal-leading-zero); position:absolute; left:0; top:19px; font-family:var(--font-mono); font-size:12px; letter-spacing:.06em; color:var(--oliva-aa);}
+  .cw-steps strong{display:block; color:var(--carbon); font-weight:500; margin-bottom:2px;}
+
+  .cw-card{background:var(--claro); border:1px solid rgba(var(--carbon-rgb),.12); border-radius:4px; padding:clamp(24px,4vw,40px); position:sticky; top:110px;}
+  .cw-card h2{font-family:var(--font-serif); font-weight:400; font-size:clamp(22px,2.4vw,28px); line-height:1.2; color:var(--carbon);}
+  .cw-card > p{margin-top:10px; font-size:14.5px; line-height:1.6; color:var(--carbon-mid);}
+  .cw-btn{display:flex; width:100%; align-items:center; justify-content:center; gap:10px; min-height:54px; margin-top:26px; padding:0 24px; font:inherit; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--claro); background:var(--oliva); border:0; border-radius:2px; cursor:pointer; transition:background .25s, opacity .25s;}
+  .cw-btn:hover{background:var(--carbon);}
+  .cw-btn:disabled{opacity:.45; cursor:not-allowed; background:var(--oliva);}
+  .cw-btn svg{width:18px; height:18px; fill:currentColor; flex:none;}
+  .cw-btn:focus-visible{outline:2px solid var(--carbon); outline-offset:3px;}
+
+  .cw-status{margin-top:18px; font-size:14px; line-height:1.55; color:var(--carbon-mid); min-height:1.55em;}
+  .cw-status[data-kind="ok"]{color:var(--carbon); padding:14px 16px; background:rgba(143,174,138,.18); border:1px solid rgba(104,107,80,.35); border-radius:4px;}
+  .cw-status[data-kind="error"]{color:var(--carbon); padding:14px 16px; background:rgba(176,96,72,.10); border:1px solid rgba(176,96,72,.35); border-radius:4px;}
+  .cw-status a{color:var(--carbon);}
+
+  .cw-note{margin-top:22px; padding-top:18px; border-top:1px solid rgba(var(--carbon-rgb),.12); font-size:13px; line-height:1.6; color:var(--carbon-mid);}
+  .cw-note a{color:var(--carbon);}
+  .cw-note + .cw-note{border-top:0; padding-top:0; margin-top:10px;}
+
+  @media (max-width:860px){
+    .cw-page{grid-template-columns:1fr;}
+    .cw-card{position:static;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html" aria-label="Lazy Company"><span class="logo-mark" aria-hidden="true"></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+    <li><a href="lazy-commerce/">Lazy Commerce</a></li>
+    <li><a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a></li>
+    <li><a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a></li>
+    <li><a class="nav-cta" href="https://wa.me/573014112090?text=Hola%2C%20necesito%20ayuda%20para%20conectar%20mi%20WhatsApp" target="_blank" rel="noopener" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a></li>
+    <li><button id="lang-toggle" aria-label="Change language">EN</button></li>
+  </ul>
+  <button class="lang-toggle-m" aria-label="Change language">EN</button>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+  <a href="lazy-commerce/">Lazy Commerce</a>
+  <a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
+  <a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
+  <a class="m-cta" href="https://wa.me/573014112090?text=Hola%2C%20necesito%20ayuda%20para%20conectar%20mi%20WhatsApp" target="_blank" rel="noopener" data-es="Hablar por WhatsApp" data-en="Talk on WhatsApp">Hablar por WhatsApp</a>
+</div>
+
+<main class="cw-page">
+  <header class="cw-head">
+    <span class="cw-eyebrow"><i></i><span data-es="Para clientes de Lazy Company" data-en="For Lazy Company clients">Para clientes de Lazy Company</span></span>
+    <h1 data-es="Conecta tu <em>WhatsApp Business</em> a Lazy Company" data-en="Connect your <em>WhatsApp Business</em> to Lazy Company">Conecta tu <em>WhatsApp Business</em> a Lazy Company</h1>
+    <p data-es="Con este paso nos autorizas a operar la cuenta de WhatsApp Business de tu negocio desde nuestra plataforma: tu asistente automatizado, tus plantillas de mensajes y tus conversaciones. Todo ocurre en una ventana oficial de Meta y nunca nos compartes tu contraseña." data-en="This step authorizes us to run your business's WhatsApp Business account from our platform: your automated assistant, your message templates and your conversations. Everything happens in an official Meta window, and you never share your password with us.">Con este paso nos autorizas a operar la cuenta de WhatsApp Business de tu negocio desde nuestra plataforma: tu asistente automatizado, tus plantillas de mensajes y tus conversaciones. Todo ocurre en una ventana oficial de Meta y nunca nos compartes tu contraseña.</p>
+
+    <ol class="cw-steps">
+      <li><strong data-es="Inicia sesión con Facebook" data-en="Log in with Facebook">Inicia sesión con Facebook</strong><span data-es="Usa la cuenta de la persona que administra tu negocio en Meta." data-en="Use the account of the person who manages your business on Meta.">Usa la cuenta de la persona que administra tu negocio en Meta.</span></li>
+      <li><strong data-es="Elige tu negocio y tu cuenta de WhatsApp" data-en="Choose your business and WhatsApp account">Elige tu negocio y tu cuenta de WhatsApp</strong><span data-es="Si todavía no tienes portfolio comercial o cuenta de WhatsApp Business, la ventana de Meta te ayuda a crearlos." data-en="If you don't have a business portfolio or WhatsApp Business account yet, the Meta window helps you create them.">Si todavía no tienes portfolio comercial o cuenta de WhatsApp Business, la ventana de Meta te ayuda a crearlos.</span></li>
+      <li><strong data-es="Agrega y verifica tu número" data-en="Add and verify your number">Agrega y verifica tu número</strong><span data-es="Meta te envía un código por SMS o llamada para confirmar que el número es tuyo." data-en="Meta sends you a code by SMS or call to confirm the number is yours.">Meta te envía un código por SMS o llamada para confirmar que el número es tuyo.</span></li>
+    </ol>
+  </header>
+
+  <section class="cw-card" aria-labelledby="cw-card-title">
+    <h2 id="cw-card-title" data-es="Conexión segura con Meta" data-en="Secure connection with Meta">Conexión segura con Meta</h2>
+    <p data-es="Toma unos 5 minutos. Ten a mano el teléfono del número que vas a conectar." data-en="It takes about 5 minutes. Keep the phone for the number you'll connect at hand.">Toma unos 5 minutos. Ten a mano el teléfono del número que vas a conectar.</p>
+
+    <button class="cw-btn" id="cw-connect" type="button" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+      <span data-es="Conectar WhatsApp" data-en="Connect WhatsApp">Conectar WhatsApp</span>
+    </button>
+    <p class="cw-status" id="cw-status" role="status" aria-live="polite"></p>
+
+    <p class="cw-note" data-es="Usa un número que no esté activo en la app de WhatsApp. Si ya lo usas en WhatsApp o WhatsApp Business, <a href=&quot;https://wa.me/573014112090?text=Hola%2C%20quiero%20conectar%20un%20n%C3%BAmero%20que%20ya%20uso%20en%20WhatsApp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>escríbenos antes</a> y te guiamos." data-en="Use a number that isn't active in the WhatsApp app. If you already use it in WhatsApp or WhatsApp Business, <a href=&quot;https://wa.me/573014112090?text=Hi%2C%20I%20want%20to%20connect%20a%20number%20I%20already%20use%20on%20WhatsApp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>message us first</a> and we'll guide you.">Usa un número que no esté activo en la app de WhatsApp. Si ya lo usas en WhatsApp o WhatsApp Business, <a href="https://wa.me/573014112090?text=Hola%2C%20quiero%20conectar%20un%20n%C3%BAmero%20que%20ya%20uso%20en%20WhatsApp" target="_blank" rel="noopener">escríbenos antes</a> y te guiamos.</p>
+    <p class="cw-note" data-es="Puedes desconectar a Lazy Company cuando quieras desde la configuración de tu portfolio comercial en Meta. Así tratamos tus datos: <a href=&quot;privacidad.html#eliminacion-de-datos&quot;>política de privacidad</a>." data-en="You can disconnect Lazy Company anytime from your business portfolio settings on Meta. How we handle your data: <a href=&quot;privacidad.html#eliminacion-de-datos&quot;>privacy policy</a>.">Puedes desconectar a Lazy Company cuando quieras desde la configuración de tu portfolio comercial en Meta. Así tratamos tus datos: <a href="privacidad.html#eliminacion-de-datos">política de privacidad</a>.</p>
+    <noscript><p class="cw-note">Activa JavaScript para conectar tu WhatsApp, o <a href="https://wa.me/573014112090">escríbenos por WhatsApp</a>.</p></noscript>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="logo" href="index.html" aria-label="Lazy Company"><span class="logo-mark" aria-hidden="true"></span></a>
+      <p class="footer-tag" data-es="Trabaja menos. Vende más. Vive mejor." data-en="Work less. Sell more. Live better.">Trabaja menos. Vende más. Vive mejor.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="lazy-commerce/">Lazy Commerce</a>
+      <a href="servicios.html" data-es="Servicios" data-en="Services">Servicios</a>
+      <a href="nosotros.html" data-es="Nosotros" data-en="About">Nosotros</a>
+      <a href="https://wa.me/573014112090" target="_blank" rel="noopener" data-es="Contacto" data-en="Contact">Contacto</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lazy Company</span>
+      <a href="privacidad.html" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<script src="lang.js?v=2"></script>
+<script src="site.js?v=2"></script>
+<script src="conectar-whatsapp.js?v=1"></script>
+</body>
+</html>
