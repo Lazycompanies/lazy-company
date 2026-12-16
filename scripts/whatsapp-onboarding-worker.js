@@ -30,9 +30,20 @@
  * GET /health → { ok, config_ok, key_ok, secret_ok }: comprueba que TOKEN_KEY sea válida y que Meta acepte
  *   META_APP_SECRET (pide GET /{app_id} con el token de app). Solo devuelve sí/no, nunca valores.
  *
+ * /webhook — webhooks de WhatsApp de la app (Meta → caso de uso de WhatsApp → Configuración → Webhook):
+ *   GET  verificación de Meta: devuelve hub.challenge si hub.verify_token === VERIFY_TOKEN. El token de
+ *        verificación es público a propósito: lo que protege es la firma de cada aviso (abajo).
+ *   POST solo acepta avisos firmados por Meta (X-Hub-Signature-256 = HMAC-SHA256 del cuerpo con
+ *        META_APP_SECRET). Campo `account_update` con evento PARTNER_APP_UNINSTALLED (el negocio quitó la
+ *        app), PARTNER_REMOVED (dejó de compartir la cuenta) o ACCOUNT_DELETED → borra `waba:<id>` del KV
+ *        (token, PIN y datos). Responde 200 a todo aviso firmado, aunque no le interese.
+ *   La URL de webhook es UNA por app: si la plataforma necesita después los mensajes entrantes, este
+ *   Worker tendrá que reenviárselos (no crear otra URL en Meta).
+ *
  * Compromisos de la política de privacidad (privacidad.html, secciones 4, 5 y 7): tokens cifrados,
  * solo para prestar el servicio, y borrar token + datos en máximo 15 días hábiles si el negocio
- * desconecta la app o termina el servicio (pendiente: webhook account_update / PARTNER_REMOVED).
+ * desconecta la app (automático por /webhook) o termina el servicio (a mano: Cloudflare → Workers KV →
+ * lazy-wa-clients → borrar la clave waba:<id>, y DELETE /{waba}/subscribed_apps con el token).
  */
 
 const GRAPH = 'https://graph.facebook.com/v25.0';
@@ -42,6 +53,9 @@ const ALLOWED_ORIGINS = [
   'http://localhost:8761',
   'http://127.0.0.1:8761',
 ];
+const VERIFY_TOKEN = 'lazy-wa-onboarding';           // público: la seguridad está en la firma
+const REMOVAL_EVENTS = ['PARTNER_APP_UNINSTALLED', 'PARTNER_REMOVED', 'ACCOUNT_DELETED'];
+const MAX_WEBHOOK_BYTES = 1024 * 1024;
 const RATE = { max: 10, windowMs: 10 * 60 * 1000 };   // por IP y por instancia (freno básico de abuso)
 const hits = new Map();
 
@@ -53,6 +67,7 @@ export default {
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method === 'GET' && url.pathname === '/') return json({ ok: true, service: 'lazy-wa-onboarding' }, 200, cors);
+    if (url.pathname === '/webhook') return handleWebhook(request, env, url);   // Meta: sin CORS ni límite por IP
     const isHealth = request.method === 'GET' && url.pathname === '/health';
     if (!isHealth && (request.method !== 'POST' || url.pathname !== '/onboard')) return json({ ok: false, error: 'not_found' }, 404, cors);
     if (!isHealth && !ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: 'origin_not_allowed' }, 403, cors);
@@ -87,6 +102,49 @@ export default {
     }
   },
 };
+
+/* ---------- webhooks de Meta ---------- */
+async function handleWebhook(request, env, url) {
+  const text = (body, status) => new Response(body, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  if (request.method === 'GET') {
+    const challenge = url.searchParams.get('hub.challenge') || '';
+    const ok = url.searchParams.get('hub.mode') === 'subscribe'
+      && url.searchParams.get('hub.verify_token') === VERIFY_TOKEN
+      && /^[A-Za-z0-9_-]{1,256}$/.test(challenge);
+    return ok ? text(challenge, 200) : text('forbidden', 403);
+  }
+  if (request.method !== 'POST') return text('not_found', 404);
+  if (!env.META_APP_SECRET || !env.WA_CLIENTS) return text('not_configured', 500);
+
+  const raw = await request.arrayBuffer();
+  if (raw.byteLength > MAX_WEBHOOK_BYTES) return text('too_large', 413);
+  if (!(await validSignature(env.META_APP_SECRET, raw, request.headers.get('X-Hub-Signature-256') || ''))) {
+    console.log('webhook_bad_signature');
+    return text('bad_signature', 401);
+  }
+  let body;
+  try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { return text('bad_json', 400); }
+
+  for (const entry of (body && body.entry) || []) {
+    for (const change of entry.changes || []) {
+      const value = change.value || {};
+      if (change.field !== 'account_update' || !REMOVAL_EVENTS.includes(value.event)) continue;
+      const wabaId = String((value.waba_info && value.waba_info.waba_id) || entry.id || '');
+      if (!/^\d{1,32}$/.test(wabaId)) continue;
+      await env.WA_CLIENTS.delete('waba:' + wabaId);
+      console.log('client_data_deleted', value.event, wabaId);
+    }
+  }
+  return text('ok', 200);
+}
+
+async function validSignature(secret, raw, header) {
+  const m = /^sha256=([0-9a-f]{64})$/i.exec(header);
+  if (!m) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  const sig = new Uint8Array(m[1].match(/../g).map((h) => parseInt(h, 16)));
+  return crypto.subtle.verify('HMAC', key, sig, raw);   // comparación en tiempo constante
+}
 
 async function health(env, missing) {
   const out = { ok: false, config_ok: missing.length === 0, key_ok: false, secret_ok: false };
